@@ -1,0 +1,114 @@
+.section {
+  border-top: 1px solid var(--line-soft);
+}
+
+.inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 80px) var(--gutter);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(40px, 6vw, 52px);
+  line-height: 1;
+}
+
+.quote {
+  margin: 20px 0 0;
+  max-width: 820px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(28px, 4.6vw, 38px);
+  line-height: 1.2;
+  color: var(--lila);
+}
+
+.intro {
+  margin: 16px 0 0;
+  max-width: 640px;
+  color: var(--text-2);
+}
+
+.split {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+}
+
+/* revelado con stagger; el borde cambia en hover sin elevación */
+.card[data-reveal] {
+  transition:
+    opacity var(--dur-m) var(--ease-out-soft) calc(var(--i, 0) * 60ms),
+    transform var(--dur-l) var(--ease-out) calc(var(--i, 0) * 60ms),
+    border-color var(--dur-s) var(--ease-out-soft) 0ms;
+}
+@media (hover: hover) {
+  .card:hover { border-color: var(--line-strong); }
+}
+
+.cardAlt {
+  background: var(--surface);
+}
+
+.cardTitle {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.cardSub {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item b {
+  font-weight: 600;
+}
+
+.tools {
+  margin: 48px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 28px 32px;
+}
+
+.tools > div {
+  min-width: 0;
+}
+
+.term {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.def {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-2);
+}

@@ -1,0 +1,45 @@
+.step { scroll-margin-top: calc(var(--header-h) + 72px); display: flex; flex-direction: column; gap: 16px; }
+.kicker { font-size: 14px; font-weight: 600; color: var(--paper-text-2); }
+.title { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(28px, 4vw, 36px); line-height: 1.15; }
+.sub { margin-top: 12px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+
+/* la lente (CaseShell) atenúa estas piezas con opacity */
+.claim { margin: 0; transition: opacity var(--dur-m) var(--ease-out-soft); }
+
+.gap {
+  padding: 20px; border: 1px dashed var(--st-curso-claro); border-radius: var(--radius-m);
+  color: var(--paper-text); transition: opacity var(--dur-m) var(--ease-out-soft);
+}
+.gap b { font-weight: 600; }
+.gap p + p { margin-top: 8px; }
+
+.figure { margin: 0; }
+.figure img { width: 100%; height: auto; border-radius: var(--radius-m); border: 1px solid var(--paper-line); }
+.figure figcaption { margin-top: 8px; font-size: 14px; color: var(--paper-text-2); }
+
+.row { display: grid; gap: 20px 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
+
+.numbers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 32px; }
+.numbers li { min-width: 120px; }
+.numbers b {
+  display: block; font-family: var(--font-display); font-weight: 900; font-size: 44px; line-height: 1;
+  text-transform: uppercase;
+}
+.numbers b.bad { color: var(--st-error); }
+.numbers span { display: block; margin-top: 6px; font-size: 14px; color: var(--paper-text-2); }
+
+/* Figura de celular: entera, centrada, máximo 520 px de alto */
+.figure.phone { text-align: center; }
+.figure.phone img { display: block; width: auto; max-width: 100%; max-height: 520px; margin: 0 auto; }
+
+/* Datos del proyecto (dl sin sangría) */
+.facts { margin: 0; display: grid; gap: 16px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.fact { margin: 0; }
+.fact dt { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--paper-text-2); }
+.fact dd { margin: 0; font-size: 16px; }
+
+/* Cifra mal medida: borde de error en el ítem */
+.numberBad { padding: 12px; border: 2px solid var(--st-error); border-radius: var(--radius-s); }
+
+/* Nota final */
+.note { margin: 0; font-size: 14px; color: var(--paper-text-2); }

@@ -1,0 +1,98 @@
+.section {
+  border-top: 1px solid var(--line-soft);
+}
+
+.inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 72px) var(--gutter);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 40px);
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 0 0 32px;
+  max-width: 560px;
+  color: var(--text-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+
+.study {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 24px;
+}
+
+/* revelado con stagger; el borde cambia en hover sin elevación */
+.study[data-reveal] {
+  transition:
+    opacity var(--dur-m) var(--ease-out-soft) calc(var(--i, 0) * 60ms),
+    transform var(--dur-l) var(--ease-out) calc(var(--i, 0) * 60ms),
+    border-color var(--dur-s) var(--ease-out-soft) 0ms;
+}
+@media (hover: hover) {
+  .study:hover { border-color: var(--line-strong); }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.studyTitle {
+  margin: 10px 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.body {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.track {
+  margin-top: 18px;
+  height: 6px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 3px;
+}
+
+/* la barra se llena (scaleX) cuando su tarjeta se revela; sin JS se ve ya en su valor */
+.fill {
+  height: 6px;
+  width: 100%;
+  background: var(--st-prototipo);
+  border-radius: 3px;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  transition: transform var(--dur-l) var(--ease-out) 200ms;
+}
+:global(.js) .study:not([data-revealed]) .fill {
+  transform: scaleX(0);
+}
+
+.count {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-2);
+}

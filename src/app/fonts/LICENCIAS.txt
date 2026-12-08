@@ -1,0 +1,2 @@
+Roboto Condensed, DM Serif Display, DM Sans y JetBrains Mono: SIL Open Font License 1.1 (Google Fonts / Fontsource).
+Three.js (assets/vendor): MIT, ver three-LICENSE.txt.

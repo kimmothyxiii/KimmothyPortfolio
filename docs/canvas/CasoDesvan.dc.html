@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Proyecto El Desván</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=DM+Serif+Display:ital@1&amp;family=JetBrains+Mono:wght@500&amp;family=Roboto+Condensed:wght@900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:#6D28D9}a:hover{color:#0A0A0B}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #6D28D9;outline-offset:3px}
+@media (max-width:900px){.indice{position:static !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F3EF; color: #0A0A0B; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #0A0A0B; color: #F5F5F5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #F5F5F5; text-decoration: none"><span aria-hidden="true">←</span> Todos los proyectos</a>
+<p style="margin: 0; flex-grow: 1; font-size: 14px; color: #BDBDC2">Proyecto 01 · El Desván · {{ stepLabel }}</p>
+<a href="Main.dc.html#contacto" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #7C3AED; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Hablemos de este proyecto</a>
+</div>
+<div aria-hidden="true" style="height: 3px; background: #2A2A2E"><div style="{{ barStyle }}"></div></div>
+</header>
+
+<main>
+<section style="background: #1E3550; color: #F5F5F5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 48px">
+<p style="margin: 0 0 12px; font-size: 15px; color: #CFE0EC">Cliente real · oct.–nov. 2026 · 6 min de lectura</p>
+<h1 style="margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 88px; line-height: 0.95">El Desván</h1>
+<p style="margin: 16px 0 0; max-width: 720px; font-size: 20px; color: #CFE0EC">Marca, sistema de diseño, carta, empaque y web para una cafetería con librería en Guadalupe, Zacatecas.</p>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1px; background: #3A5878; border: 1px solid #3A5878; border-radius: 14px; overflow: hidden">
+<div style="background: #172A40; padding: 20px"><p style="margin: 0 0 6px; font-size: 14px; color: #CFE0EC">Problema</p><p style="margin: 0; font-size: 16px">Cada pieza se veía de un lugar distinto. No había reglas.</p></div>
+<div style="background: #172A40; padding: 20px"><p style="margin: 0 0 6px; font-size: 14px; color: #CFE0EC">Mi papel</p><p style="margin: 0; font-size: 16px">Todo el diseño, solo. Investigación, marca, impresos y web.</p></div>
+<div style="background: #172A40; padding: 20px"><p style="margin: 0 0 6px; font-size: 14px; color: #CFE0EC">Decisión clave</p><p style="margin: 0; font-size: 16px">El color principal medía 2.41:1. Lo cambié por uno de 6.92:1. <a href="#decisiones" style="color: #F5F5F5">Ir a la decisión</a></p></div>
+<div style="background: #172A40; padding: 20px"><p style="margin: 0 0 6px; font-size: 14px; color: #CFE0EC">Resultado</p><p style="margin: 0; font-size: 16px">Aprobado el 20 nov. 2026. Prueba con 5 personas en curso.</p></div>
+</div>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<nav class="indice" aria-label="Pasos del proyecto" style="flex: 1 1 220px; position: sticky; top: 96px">
+<ol style="margin: 0; padding: 0; list-style: none; border-left: 2px solid #D8D7D2">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="6">
+<li><a href="#{{ st.id }}" onClick="{{ st.go }}" aria-current="{{ st.current }}" style="{{ st.style }}"><span style="font-size: 13px; color: #4A4A52; margin-right: 8px">{{ st.n }}</span>{{ st.label }}</a></li>
+</sc-for>
+</ol>
+<div style="margin-top: 28px">
+<p id="t-ver" style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #4A4A52">Resaltar</p>
+<div role="group" aria-labelledby="t-ver" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ lenses }}" as="l" hint-placeholder-count="3">
+<button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="{{ l.style }}">{{ l.label }}</button>
+</sc-for>
+</div>
+</div>
+</nav>
+
+<article style="flex: 999 1 600px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 56px">
+<section id="problema">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #4A4A52">01 · Problema</p>
+<h2 style="margin: 0 0 16px; font-family: 'DM Serif Display', serif; font-style: italic; font-weight: 400; font-size: 36px; line-height: 1.15">La marca se veía distinta en cada pieza</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="{{ datoStyle }}"><span style="{{ tagDato }}">Dato</span>No había una tipografía fija: cada pieza parecía de un lugar distinto.</li>
+<li style="{{ datoStyle }}"><span style="{{ tagDato }}">Dato</span>El logo llevaba el subtítulo viejo, “Café / Lectura”.</li>
+<li style="{{ datoStyle }}"><span style="{{ tagDato }}">Dato</span>Las fotos no mostraban la vajilla ni el espacio, lo que distingue al lugar.</li>
+</ul>
+</section>
+
+<section id="quien">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #4A4A52">02 · A quién afecta</p>
+<h2 style="margin: 0 0 16px; font-family: 'DM Serif Display', serif; font-style: italic; font-weight: 400; font-size: 36px; line-height: 1.15">Al equipo que aplica la marca y a quien busca el local</h2>
+<p style="{{ datoStyle }}"><span style="{{ tagDato }}">Dato</span>El equipo hace publicaciones, pide impresiones y cambia la carta. Sin reglas, cada pieza empezaba de cero.</p>
+<p style="{{ hipoStyle }}"><span style="{{ tagHipo }}">Idea</span>Quien llega por primera vez quiere saber, desde el celular, qué hay, si está abierto y cómo llegar.</p>
+</section>
+
+<section id="decisiones">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #4A4A52">03 · Decisión clave</p>
+<h2 style="margin: 0 0 16px; font-family: 'DM Serif Display', serif; font-style: italic; font-weight: 400; font-size: 36px; line-height: 1.15">Corregí un contraste mal calculado</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; margin-bottom: 20px">
+<div style="background: #FFFFFF; border: 1px solid #D8D7D2; border-radius: 12px; padding: 16px"><b style="display: block; font-family: 'Roboto Condensed', sans-serif; font-size: 40px; line-height: 1">7.10:1</b><span style="font-size: 14px; color: #56565E">lo que decía el documento</span></div>
+<div style="background: #FFFFFF; border: 2px solid #B42318; border-radius: 12px; padding: 15px"><b style="display: block; font-family: 'Roboto Condensed', sans-serif; font-size: 40px; line-height: 1; color: #B42318">2.41:1</b><span style="font-size: 14px; color: #56565E">lo que medía el aqua</span></div>
+<div style="background: #FFFFFF; border: 1px solid #D8D7D2; border-radius: 12px; padding: 16px"><b style="display: block; font-family: 'Roboto Condensed', sans-serif; font-size: 40px; line-height: 1; color: #315273">6.92:1</b><span style="font-size: 14px; color: #56565E">el azul tintero que lo reemplazó</span></div>
+</div>
+<p style="{{ datoStyle }}"><span style="{{ tagDato }}">Dato</span>Medí el aqua (#4DA6B5) con la fórmula de WCAG 2.1: 2.41:1 sobre crema. Lo dejé como acento y el texto pasó a azul tintero (#315273). Después revisé los 27 pares del manual.</p>
+<figure style="margin: 20px 0 0">
+<img src="/_blob/104688441133ffa5a9d3ffa32dc9a284" alt="Página del brand book con 27 combinaciones de texto y fondo y su contraste" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #D8D7D2">
+<figcaption style="margin-top: 8px; font-size: 14px; color: #56565E">Página de contraste del brand book. Las marcadas “No usar” están a propósito.</figcaption>
+</figure>
+</section>
+
+<section id="prueba">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #4A4A52">04 · Cómo lo probé</p>
+<h2 style="margin: 0 0 16px; font-family: 'DM Serif Display', serif; font-style: italic; font-weight: 400; font-size: 36px; line-height: 1.15">Con el cliente, con mediciones y, ahora, con personas</h2>
+<p style="{{ datoStyle }}"><span style="{{ tagDato }}">Dato</span>Tres versiones del brand book con el cliente. Lighthouse de la web: 91 rendimiento en celular, 100 en lo demás.</p>
+<div style="{{ cursoStyle }}">
+<p style="margin: 0 0 8px"><span style="{{ tagCurso }}">En curso</span><b>Prueba con 5 personas y 3 tareas</b></p>
+<p style="margin: 0; color: #56565E">Encontrar una bebida, saber si está abierto y llegar. Aquí irán la tabla de resultados, el problema que más se repita y el antes y el después.</p>
+</div>
+</section>
+
+<section id="cambio">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #4A4A52">05 · Qué cambió</p>
+<h2 style="margin: 0 0 16px; font-family: 'DM Serif Display', serif; font-style: italic; font-weight: 400; font-size: 36px; line-height: 1.15">Una marca que el equipo aplica sin mí</h2>
+<img src="/_blob/56a2e406fb309f0396042d714789e4cc" alt="Portada de la web de El Desván: horario de hoy y botones Ver la carta y Cómo llegar" style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #D8D7D2">
+<p style="margin: 20px 0 0"><b>Lo que haría distinto:</b> hablar con clientes antes de definir los públicos, y revisar contrastes desde el primer borrador.</p>
+</section>
+
+<nav aria-label="Siguiente caso" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
+<a href="Main.dc.html#p-gymstars" style="display: block; padding: 24px; border-radius: 14px; background: #0A0A0B; color: #F5F5F5; text-decoration: none">
+<span style="font-size: 14px; color: #C4B5FD">Siguiente proyecto · 3 min</span>
+<b style="display: block; margin-top: 6px; font-family: 'Roboto Condensed', sans-serif; font-size: 32px; text-transform: uppercase">Gymstars →</b>
+<span style="color: #BDBDC2; font-size: 15px">Un ranking que premia volver, no levantar más.</span></a>
+<a href="Main.dc.html#contacto" style="display: block; padding: 24px; border-radius: 14px; border: 1px solid #D8D7D2; background: #FFFFFF; color: #0A0A0B; text-decoration: none">
+<span style="font-size: 14px; color: #6D28D9">¿Preguntas?</span>
+<b style="display: block; margin-top: 6px; font-family: 'Roboto Condensed', sans-serif; font-size: 32px; text-transform: uppercase">Escríbeme</b>
+<span style="color: #56565E; font-size: 15px">Te lo cuento en 2 minutos.</span></a>
+</nav>
+</article>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, lens: 'todo' }; }
+  renderVals() {
+    const s = this.state;
+    const defs = [['problema', 'Problema'], ['quien', 'A quién afecta'], ['decisiones', 'Decisión clave'], ['prueba', 'Cómo lo probé'], ['cambio', 'Qué cambió']];
+    const steps = defs.map(([id, label], i) => ({
+      id, label, n: '0' + (i + 1), current: i === s.step ? 'step' : 'false',
+      go: () => this.setState({ step: i }),
+      style: 'display: block; margin-left: -2px; padding: 10px 14px; min-height: 44px; box-sizing: border-box; text-decoration: none; font-size: 15px; ' + (i === s.step ? 'border-left: 2px solid #6D28D9; color: #0A0A0B; font-weight: 600' : 'border-left: 2px solid transparent; color: #4A4A52')
+    }));
+    const lensDefs = [['todo', 'Todo el caso'], ['dato', 'Solo lo medido'], ['abierto', 'Lo que falta probar']];
+    const lenses = lensDefs.map(([k, label]) => ({
+      label, on: s.lens === k, pick: () => this.setState({ lens: k }),
+      style: 'min-height: 40px; padding: 0 12px; text-align: left; border-radius: 8px; font-size: 14px; ' + (s.lens === k ? 'border: 1px solid #0A0A0B; background: #0A0A0B; color: #F5F5F5' : 'border: 1px solid #D8D7D2; background: transparent; color: #0A0A0B')
+    }));
+    const dim = (show) => 'margin: 0 0 12px; transition: opacity .2s; opacity: ' + (show ? '1' : '0.3');
+    const tag = 'display: inline-block; margin-right: 10px; padding: 2px 8px; border-radius: 5px; font-family: JetBrains Mono, monospace; font-size: 11px; text-transform: uppercase; vertical-align: 2px; ';
+    return {
+      steps, lenses,
+      stepLabel: defs[s.step][1],
+      barStyle: 'height: 3px; background: #C4B5FD; width: ' + Math.round(((s.step + 1) / defs.length) * 100) + '%',
+      datoStyle: dim(s.lens !== 'abierto'),
+      hipoStyle: dim(s.lens !== 'dato'),
+      cursoStyle: 'padding: 20px; border: 1px dashed #1D4ED8; border-radius: 12px; transition: opacity .2s; opacity: ' + (s.lens === 'dato' ? '0.3' : '1'),
+      tagDato: tag + 'background: #6D28D9; color: #FFFFFF',
+      tagHipo: tag + 'border: 1px solid #0A0A0B; color: #0A0A0B',
+      tagCurso: tag + 'border: 1px dashed #1D4ED8; color: #1D4ED8'
+    };
+  }
+}
+</script>
+</body>
+</html>

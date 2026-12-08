@@ -1,0 +1,7 @@
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: var(--radius-s); border: 1px solid transparent;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.entregado, .en_uso { background: var(--st-entregado); color: var(--ink); }
+.desarrollo { border: 1px dashed var(--st-desarrollo); color: var(--st-desarrollo); }
+.prototipo { border-color: var(--st-prototipo); color: var(--st-prototipo); }

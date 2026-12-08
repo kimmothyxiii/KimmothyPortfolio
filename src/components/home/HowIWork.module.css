@@ -1,0 +1,91 @@
+.section {
+  color: var(--paper-text);
+}
+
+.inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 80px) var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.about {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(40px, 6vw, 52px);
+  line-height: 1;
+}
+
+.lead {
+  margin: 20px 0 0;
+  font-size: 19px;
+}
+
+.note {
+  margin: 16px 0 0;
+  color: var(--paper-text-2);
+}
+
+.process {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+.legendIntro {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--paper-text-2);
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.legendItem {
+  min-width: 0;
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-m);
+  padding: 16px;
+}
+
+.legendText {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0 32px;
+  border-top: 1px solid var(--paper-line);
+}
+
+.step {
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.step b {
+  font-weight: 600;
+}
+
+.stepNote {
+  color: var(--paper-text-2);
+}

@@ -1,0 +1,5 @@
+.footer { border-top: 1px solid var(--line-soft); background: var(--ink); }
+.inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; padding-block: 80px 48px; }
+.title { font-size: clamp(48px, 8vw, 64px); line-height: 1; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.legal { padding-bottom: 32px; font-size: 14px; color: var(--text-2); }

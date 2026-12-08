@@ -1,0 +1,40 @@
+/* Entradas al hacer scroll y utilidades de movimiento.
+   Solo transform y opacity. Sin JS (sin .js en <html>) todo se ve; con movimiento reducido, también.
+   Los componentes que además tienen hover definen su propia transición con [data-reveal] más específico. */
+
+/* Entradas al hacer scroll. RevealRoot pone data-revealed al entrar en pantalla.
+   La opacidad dura menos que el movimiento a propósito. */
+html.js [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+[data-reveal] {
+  transition:
+    opacity var(--dur-m) var(--ease-out-soft) calc(var(--i, 0) * 60ms),
+    transform var(--dur-l) var(--ease-out) calc(var(--i, 0) * 60ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal]:not([data-revealed]) { opacity: 1; transform: none; }
+}
+/* al imprimir o guardar en PDF todo se ve, sin desplazamientos */
+@media print {
+  [data-reveal], [data-reveal]:not([data-revealed]) { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .spot::before { display: none; }
+}
+
+/* Foco de luz que sigue al cursor (CSS: JS escribe --mx y --my con spotlightMove).
+   Va detrás del contenido y no bloquea clics. */
+.spot { position: relative; isolation: isolate; }
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--lila) 12%, transparent), transparent 70%);
+  transition: opacity var(--dur-s) var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .spot:hover::before { opacity: 1; }
+}

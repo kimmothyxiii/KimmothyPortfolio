@@ -1,0 +1,192 @@
+.hero {
+  position: relative;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 72px) var(--gutter) clamp(48px, 7vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.place {
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(48px, 10vw, 80px);
+  line-height: 0.94;
+  overflow-wrap: break-word;
+}
+
+.word {
+  display: inline-block;
+}
+
+.line {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(32px, 6vw, 40px);
+  line-height: 1.2;
+  color: var(--lila);
+}
+
+.lead {
+  margin: 28px 0 0;
+  max-width: 520px;
+  font-size: 19px;
+  color: var(--text-2);
+}
+
+.role {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary {
+  gap: 10px;
+}
+
+.secondary {
+  font-size: 16px;
+}
+
+.time {
+  font-weight: 400;
+  color: var(--paper-text-2);
+}
+
+/* cifras: fila de 3, número sobre el texto */
+.figures {
+  margin: 44px 0 0;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 0 0;
+}
+
+.num {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--lila);
+  font-variant-numeric: tabular-nums;
+}
+
+.figure dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+@media (max-width: 479px) {
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .figure { flex-direction: row; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .num { width: 1ch; flex: none; font-size: 36px; text-align: center; }
+}
+
+/* logo 3D */
+.visual {
+  position: relative;
+  min-width: 0;
+  height: clamp(240px, 64vw, 380px);
+  order: 2;
+}
+
+.glow {
+  position: absolute;
+  inset: 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--violet) 34%, transparent), transparent);
+  transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
+  transition: opacity var(--dur-l) var(--ease-out-soft);
+  opacity: 0.55;
+}
+
+.flat,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flat {
+  object-fit: contain;
+  padding: 14% 12%;
+  transition: opacity var(--dur-m) var(--ease-out-soft);
+}
+
+.canvas {
+  display: block;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity var(--dur-l) var(--ease-out-soft), transform var(--dur-l) var(--ease-out);
+}
+
+.visual[data-ready] .flat { opacity: 0; }
+.visual[data-ready] .canvas { opacity: 1; transform: none; }
+.visual[data-ready] .glow { opacity: 0.85; }
+
+@media (min-width: 1040px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 24px;
+    min-height: min(760px, calc(100svh - var(--header-h)));
+  }
+  .visual {
+    order: 0;
+    height: clamp(420px, 44vw, 600px);
+    margin-right: calc(var(--gutter) * -1);
+  }
+}
+
+/* entrada al cargar: enfoque (blur a nítido) y subida corta; solo con JS */
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes focus {
+  from { filter: blur(10px); }
+  to { filter: none; }
+}
+:global(html.js) .in,
+:global(html.js) .word {
+  animation:
+    rise var(--dur-l) var(--ease-out) both,
+    focus var(--dur-m) var(--ease-out-soft) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+:global(html.js) .figures { animation-duration: var(--dur-l), 0ms; }

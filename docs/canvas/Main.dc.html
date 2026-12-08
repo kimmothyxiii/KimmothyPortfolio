@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Inicio del portfolio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=DM+Serif+Display:ital@1&amp;family=JetBrains+Mono:wght@500&amp;family=Roboto+Condensed:wght@900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0B}
+a{color:#C4B5FD}a:hover{color:#F5F5F5}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #C4B5FD;outline-offset:3px}
+.nav a:hover{color:#F5F5F5}
+.card:hover{border-color:#4A4A52}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0A0A0B; color: #F5F5F5; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #0A0A0B; border-bottom: 1px solid #222226">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="#inicio" style="display: flex; align-items: center; gap: 12px; min-height: 44px; color: #F5F5F5; text-decoration: none; font-weight: 600">
+<img src="/_blob/4f2b32153df85d7503a4d2247c9590b9" alt="" style="width: 34px; height: 25px">Alejandro Rincón</a>
+<nav class="nav" aria-label="Principal" style="display: flex; gap: 28px; flex-grow: 1">
+<a href="#proyectos" style="color: #BDBDC2; text-decoration: none; padding: 10px 0">Proyectos</a>
+<a href="#habilidades" style="color: #BDBDC2; text-decoration: none; padding: 10px 0">Habilidades</a>
+<a href="#como-trabajo" style="color: #BDBDC2; text-decoration: none; padding: 10px 0">Cómo trabajo</a>
+<a href="#contacto" style="color: #BDBDC2; text-decoration: none; padding: 10px 0">Contacto</a>
+</nav>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="#cv" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #2A2A2E; border-radius: 8px; color: #F5F5F5; text-decoration: none; font-size: 15px">CV en PDF</a>
+<button onClick="{{ copy }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #7C3AED; color: #FFFFFF; font-size: 15px; font-weight: 600">{{ copyLabel }}</button>
+</div>
+</div>
+</header>
+
+<main>
+<section id="inicio" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 20px; font-size: 15px; color: #BDBDC2">Zacatecas, MX</p>
+<h1 style="margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 80px; line-height: 0.94">Diseño interfaces, sistemas y marcas</h1>
+<p style="margin: 10px 0 0; font-family: 'DM Serif Display', serif; font-style: italic; font-size: 40px; line-height: 1.2; color: #C4B5FD">pensando en las personas.</p>
+<p style="margin: 28px 0 0; max-width: 520px; font-size: 19px; color: #BDBDC2">Último semestre de Ingeniería en Computación. Diseño las interfaces que programo.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#p-desvan" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #F5F5F5; color: #0A0A0B; text-decoration: none; font-weight: 600">Ver El Desván <span style="font-weight: 400; color: #56565E">6 min</span></a>
+<a href="#proyectos" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #2A2A2E; color: #F5F5F5; text-decoration: none">Todos los proyectos</a>
+</div>
+</div>
+<dl aria-label="En cifras" style="flex: 1 1 300px; margin: 0; display: flex; flex-direction: column; border-top: 1px solid #2A2A2E">
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid #2A2A2E"><dt style="font-family: 'Roboto Condensed', sans-serif; font-weight: 900; font-size: 36px; line-height: 1; width: 40px; color: #C4B5FD">1</dt><dd style="margin: 0">cliente real, entregado y aprobado</dd></div>
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid #2A2A2E"><dt style="font-family: 'Roboto Condensed', sans-serif; font-weight: 900; font-size: 36px; line-height: 1; width: 40px; color: #C4B5FD">4</dt><dd style="margin: 0">proyectos con diseño y código propios</dd></div>
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid #2A2A2E"><dt style="font-family: 'Roboto Condensed', sans-serif; font-weight: 900; font-size: 36px; line-height: 1; width: 40px; color: #C4B5FD">2</dt><dd style="margin: 0">estudios con personas en curso</dd></div>
+</dl>
+</section>
+
+<section id="proyectos" aria-labelledby="t-proyectos" style="background: #111113; border-top: 1px solid #222226">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; margin-bottom: 24px">
+<h2 id="t-proyectos" style="margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: 1">Proyectos</h2>
+<div role="group" aria-label="Vista" style="display: flex; border: 1px solid #2A2A2E; border-radius: 10px; padding: 4px">
+<button onClick="{{ setRich }}" aria-pressed="{{ isRich }}" style="{{ richStyle }}">Tarjetas</button>
+<button onClick="{{ setList }}" aria-pressed="{{ isList }}" style="{{ listStyle }}">Lista</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 36px">
+<span id="t-filtro" style="font-size: 15px; color: #BDBDC2; margin-right: 4px">Filtrar:</span>
+<div role="group" aria-labelledby="t-filtro" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="5">
+<button onClick="{{ chip.pick }}" aria-pressed="{{ chip.on }}" style="{{ chip.style }}">{{ chip.label }}</button>
+</sc-for>
+</div>
+<span aria-live="polite" style="margin-left: auto; font-size: 15px; color: #BDBDC2">{{ countLabel }}</span>
+</div>
+
+<sc-if value="{{ isRich }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px">
+<sc-for list="{{ shown }}" as="c" hint-placeholder-count="4">
+<article id="{{ c.id }}" class="card" style="{{ c.cardStyle }}">
+<div style="{{ c.mediaStyle }}"><img src="{{ c.img }}" alt="{{ c.alt }}" style="{{ c.imgStyle }}"></div>
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 2 1 340px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: #BDBDC2">
+<span>{{ c.kind }}</span><span aria-hidden="true">·</span><span>{{ c.date }}</span>
+<span style="{{ c.statusStyle }}">{{ c.status }}</span>
+</div>
+<h3 style="margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 38px; line-height: 1">{{ c.name }}</h3>
+<p style="margin: 0; font-size: 18px; max-width: 640px">{{ c.problem }}</p>
+<dl style="margin: 6px 0 0; display: grid; grid-template-columns: 88px 1fr; gap: 6px 12px; font-size: 15px">
+<dt style="color: #BDBDC2">Mi papel</dt><dd style="margin: 0">{{ c.role }}</dd>
+<dt style="color: #BDBDC2">Resultado</dt><dd style="margin: 0">{{ c.result }}</dd>
+</dl>
+<a href="{{ c.href }}" style="margin-top: auto; padding-top: 8px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #C4B5FD; font-weight: 600">Ver el proyecto ({{ c.time }})<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">: {{ c.name }}</span></a>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #2A2A2E">
+<sc-for list="{{ shown }}" as="c" hint-placeholder-count="4">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #2A2A2E">
+<span aria-hidden="true" style="{{ c.dotStyle }}"></span>
+<b style="font-size: 20px; width: 170px">{{ c.name }}</b>
+<span style="flex: 1 1 360px; color: #BDBDC2">{{ c.problem }}</span>
+<span style="{{ c.statusStyle }}">{{ c.status }}</span>
+<a href="{{ c.href }}" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 600">Ver ({{ c.time }})</a>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+</div>
+</section>
+
+<section id="en-curso" aria-labelledby="t-curso" style="border-top: 1px solid #222226">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<h2 id="t-curso" style="margin: 0 0 8px; font-family: 'DM Serif Display', serif; font-style: italic; font-weight: 400; font-size: 40px; line-height: 1.1">En curso, diciembre de 2026</h2>
+<p style="margin: 0 0 32px; max-width: 560px; color: #BDBDC2">Cuando terminen, los resultados entran a su proyecto con el antes y el después.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<div style="background: #151517; border: 1px solid #2A2A2E; border-radius: 12px; padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #BDBDC2"><span>El Desván · prueba de usabilidad</span><span>Resultados [FECHA]</span></div>
+<h3 style="margin: 10px 0 6px; font-size: 20px">5 personas, 3 tareas</h3>
+<p style="margin: 0; color: #BDBDC2; font-size: 16px">Encontrar algo en la carta, saber si está abierto y llegar al local.</p>
+<div role="progressbar" aria-label="Sesiones hechas" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" style="margin-top: 18px; height: 6px; background: #2A2A2E; border-radius: 3px"><div style="width: 0%; height: 6px; background: #93C5FD; border-radius: 3px"></div></div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #BDBDC2">0 de 5 sesiones</p>
+</div>
+<div style="background: #151517; border: 1px solid #2A2A2E; border-radius: 12px; padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #BDBDC2"><span>Gymstars · entrevistas</span><span>Resultados [FECHA]</span></div>
+<h3 style="margin: 10px 0 6px; font-size: 20px">Por qué la gente deja el gym</h3>
+<p style="margin: 0; color: #BDBDC2; font-size: 16px">15 minutos por persona. Sale una persona, un flujo y una decisión.</p>
+<div role="progressbar" aria-label="Entrevistas hechas" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" style="margin-top: 18px; height: 6px; background: #2A2A2E; border-radius: 3px"><div style="width: 0%; height: 6px; background: #93C5FD; border-radius: 3px"></div></div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #BDBDC2">0 de 5 entrevistas</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="habilidades" aria-labelledby="t-hab" style="border-top: 1px solid #222226">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px">
+<h2 id="t-hab" style="margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: 1">Habilidades</h2>
+<p style="margin: 20px 0 0; max-width: 820px; font-family: 'DM Serif Display', serif; font-style: italic; font-size: 38px; line-height: 1.2; color: #C4B5FD">La creatividad es mía. La IA me da más tiempo para ella.</p>
+<p style="margin: 16px 0 0; max-width: 640px; color: #BDBDC2">Trabajo con IA todos los días, y por eso sé dónde ayuda y dónde no. Esta es la división real en mis proyectos.</p>
+
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+<div style="border: 1px solid #2A2A2E; border-radius: 14px; padding: 28px">
+<h3 style="margin: 0 0 4px; font-size: 22px">Lo decido yo</h3>
+<p style="margin: 0 0 16px; font-size: 15px; color: #BDBDC2">Lo que necesita criterio y contacto con personas.</p>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #2A2A2E">
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E">Qué problema resolver y para quién</li>
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E">Las preguntas de cada entrevista y prueba</li>
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E">La dirección de marca y cada decisión visual</li>
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E">Qué se publica y qué se le muestra al cliente</li>
+</ul>
+</div>
+<div style="background: #151517; border: 1px solid #2A2A2E; border-radius: 14px; padding: 28px">
+<h3 style="margin: 0 0 4px; font-size: 22px">La IA acelera</h3>
+<p style="margin: 0 0 16px; font-size: 15px; color: #BDBDC2">Ejemplos de mis proyectos, no promesas.</p>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #2A2A2E">
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E"><b>El Desván:</b> una revisión de accesibilidad asistida encontró 15 problemas en la web. Los corregí uno por uno.</li>
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E"><b>Este portfolio:</b> lo diseñé en Figma y lo programé con Claude Code. Revisé cada afirmación contra su fuente.</li>
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E"><b>Reglas propias:</b> escribí guías de contraste, copy y anti-plantilla para que la IA no me devuelva diseño genérico.</li>
+<li style="padding: 12px 0; border-bottom: 1px solid #2A2A2E"><b>Flujo por roles:</b> un modelo planea, otros construyen y otro revisa. Yo apruebo cada paso.</li>
+</ul>
+</div>
+</div>
+
+<dl style="margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 28px 32px">
+<div><dt style="font-weight: 600; margin-bottom: 8px">Investigación</dt><dd style="margin: 0; color: #BDBDC2; font-size: 16px">Pruebas de usabilidad moderadas, entrevistas, heurísticas de Nielsen, WCAG 2.1</dd></div>
+<div><dt style="font-weight: 600; margin-bottom: 8px">Interfaces y sistemas</dt><dd style="margin: 0; color: #BDBDC2; font-size: 16px">Figma con variables y componentes, tokens, prototipos navegables</dd></div>
+<div><dt style="font-weight: 600; margin-bottom: 8px">Marca e impresión</dt><dd style="margin: 0; color: #BDBDC2; font-size: 16px">Identidad, brand book, archivos CMYK con troquel</dd></div>
+<div><dt style="font-weight: 600; margin-bottom: 8px">Código</dt><dd style="margin: 0; color: #BDBDC2; font-size: 16px">HTML, CSS, React, Three.js, Claude Code, Lighthouse</dd></div>
+</dl>
+</div>
+</section>
+
+<section id="como-trabajo" aria-labelledby="t-como" style="background: #F4F3EF; color: #0A0A0B">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 320px">
+<h2 id="t-como" style="margin: 0; font-family: 'Roboto Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 52px; line-height: 1">Cómo trabajo</h2>
+<p style="margin: 20px 0 0; font-size: 19px">Soy Alejandro Rincón, Kim. Me interesa por qué alguien duda en una pantalla y qué haría que vuelva.</p>
+<p style="margin: 16px 0 0; color: #4A4A52">Antes de dibujar escribo el problema en una frase. Si no cabe, todavía no lo entiendo.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 15px; color: #4A4A52">Cada proyecto marca de dónde sale lo que afirma:</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-bottom: 36px">
+<div style="background: #FFFFFF; border: 1px solid #D8D7D2; border-radius: 10px; padding: 16px"><span style="display: inline-block; padding: 2px 8px; border-radius: 5px; background: #6D28D9; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px">DATO</span><p style="margin: 8px 0 0; font-size: 15px">Medido, de archivo o dicho por el cliente.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #D8D7D2; border-radius: 10px; padding: 16px"><span style="display: inline-block; padding: 1px 7px; border-radius: 5px; border: 1px solid #0A0A0B; font-family: 'JetBrains Mono', monospace; font-size: 12px">IDEA</span><p style="margin: 8px 0 0; font-size: 15px">Lo que creo y todavía no he comprobado.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #D8D7D2; border-radius: 10px; padding: 16px"><span style="display: inline-block; padding: 1px 7px; border-radius: 5px; border: 1px dashed #1D4ED8; color: #1D4ED8; font-family: 'JetBrains Mono', monospace; font-size: 12px">EN CURSO</span><p style="margin: 8px 0 0; font-size: 15px">Un estudio que estoy haciendo ahora.</p></div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 32px; border-top: 1px solid #D8D7D2">
+<li style="padding: 14px 0; border-bottom: 1px solid #D8D7D2"><b>1. Problema.</b> <span style="color: #4A4A52">Qué falla y para quién.</span></li>
+<li style="padding: 14px 0; border-bottom: 1px solid #D8D7D2"><b>2. Personas.</b> <span style="color: #4A4A52">A quién afecta, sin personajes de stock.</span></li>
+<li style="padding: 14px 0; border-bottom: 1px solid #D8D7D2"><b>3. Investigación.</b> <span style="color: #4A4A52">Lo que medí, leí o pregunté.</span></li>
+<li style="padding: 14px 0; border-bottom: 1px solid #D8D7D2"><b>4. Decisión.</b> <span style="color: #4A4A52">Qué elegí y por qué.</span></li>
+<li style="padding: 14px 0; border-bottom: 1px solid #D8D7D2"><b>5. Prueba.</b> <span style="color: #4A4A52">Con personas y con mediciones.</span></li>
+<li style="padding: 14px 0; border-bottom: 1px solid #D8D7D2"><b>6. Cambio.</b> <span style="color: #4A4A52">El antes y el después.</span></li>
+</ol>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="contacto" style="background: #0A0A0B; border-top: 1px solid #222226">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-style: italic; font-weight: 400; font-size: 64px; line-height: 1">Hablemos.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button onClick="{{ copy }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #7C3AED; color: #FFFFFF; font-weight: 600">{{ copyLabelLong }}</button>
+<a href="#cv" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #2A2A2E; border-radius: 8px; color: #F5F5F5; text-decoration: none">CV en PDF</a>
+</div>
+</div>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 32px 32px; font-size: 14px; color: #BDBDC2">Alejandro Rincón Sandoval · 2026 · Trabajo de El Desván mostrado con permiso.</p>
+</footer>
+
+<div role="status" aria-live="polite" style="{{ toastStyle }}">{{ toastText }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filter: 'todos', view: 'rich', copied: false }; }
+  renderVals() {
+    const s = this.state;
+    const ST = {
+      entregado: 'padding: 3px 9px; border-radius: 5px; background: #C4B5FD; color: #0A0A0B; font-family: JetBrains Mono, monospace; font-size: 12px; text-transform: uppercase',
+      desarrollo: 'padding: 2px 8px; border-radius: 5px; border: 1px dashed #FBBF24; color: #FBBF24; font-family: JetBrains Mono, monospace; font-size: 12px; text-transform: uppercase',
+      prototipo: 'padding: 2px 8px; border-radius: 5px; border: 1px solid #93C5FD; color: #93C5FD; font-family: JetBrains Mono, monospace; font-size: 12px; text-transform: uppercase'
+    };
+    const cases = [
+      { id: 'p-desvan', kind: 'Cliente real', date: 'Oct.–nov. 2026', name: 'El Desván', tags: ['ux', 'ui', 'marca'], featured: true, tint: '#315273',
+        problem: 'Una cafetería con librería sin identidad: cada pieza parecía de un lugar distinto.',
+        role: 'Investigación, marca, sistema de diseño, impresos y web', result: 'Entrega aprobada. El color principal medía 2.41:1; lo cambié por uno de 6.92:1.',
+        status: 'Entregado', st: 'entregado', time: '6 min', href: 'CasoDesvan.dc.html',
+        img: '/_blob/763ec03196c9166b16945b54c43eb975', alt: 'Carta A5 de El Desván con una ficha de temporada colgada de una argolla' },
+      { id: 'p-gymstars', kind: 'Producto propio', date: '2026', name: 'Gymstars', tags: ['ux', 'ui', 'front'], tint: '#B4232C', phone: true,
+        problem: 'Las apps de gym registran series, pero no ayudan a volver la semana siguiente.',
+        role: 'Producto, UX y desarrollo', result: 'Un ranking entre amigos que premia la constancia, no el peso.',
+        status: 'En desarrollo', st: 'desarrollo', time: '3 min', href: '#p-gymstars',
+        img: '/_blob/a1adf1f4b01dd8b54b26a327f3733096', alt: 'Inicio de Gymstars con la semana y el plan' },
+      { id: 'p-menu', kind: 'Micro app', date: '2026', name: 'Menú digital', tags: ['ui', 'front'], tint: '#2B6F7A', phone: true,
+        problem: 'Negocios pequeños que quieren carta y pedidos por WhatsApp sin pagar una app.',
+        role: 'Diseño y desarrollo', result: 'Una base que sirve a varios negocios. El Desván es el primero.',
+        status: 'Prototipo', st: 'prototipo', time: '3 min', href: '#p-menu',
+        img: '/_blob/e0449d3137c385f930df2c5e7f4fe929', alt: 'Carta de El Desván en el celular' },
+      { id: 'p-xiii', kind: 'Marca personal', date: '2026', name: 'KimmothyXIII', tags: ['marca'], tint: '#5B21B6',
+        problem: 'Un canal de YouTube que no se veía igual en miniaturas, banner y carruseles.',
+        role: 'Identidad y diseño para contenido', result: 'Un morado, un ángulo de 13° y dos modos, aplicados a 4 miniaturas.',
+        status: 'En uso', st: 'entregado', time: '2 min', href: '#p-xiii',
+        img: '/_blob/9395020b5d7940d4ac4cae2a78ad8371', alt: 'Miniatura de la guía GU02 del canal' }
+    ];
+    const chipDefs = [['todos', 'Todos'], ['ux', 'Investigación UX'], ['ui', 'Interfaces'], ['marca', 'Marca'], ['front', 'Front-end']];
+    const on = 'min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #F5F5F5; background: #F5F5F5; color: #0A0A0B; font-size: 15px; font-weight: 600';
+    const off = 'min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #2A2A2E; background: transparent; color: #F5F5F5; font-size: 15px';
+    const chips = chipDefs.map(([k, label]) => ({ label, on: s.filter === k, style: s.filter === k ? on : off, pick: () => this.setState({ filter: k }) }));
+    const all = s.filter === 'todos';
+    const shown = cases.filter((c) => all || c.tags.includes(s.filter)).map((c) => {
+      const wide = c.featured && all;
+      return {
+        ...c,
+        statusStyle: ST[c.st],
+        dotStyle: 'width: 12px; height: 12px; border-radius: 3px; background: ' + c.tint,
+        cardStyle: 'display: flex; flex-direction: ' + (wide ? 'row; flex-wrap: wrap' : 'column') + '; background: #151517; border: 1px solid #2A2A2E; border-radius: 16px; overflow: hidden' + (wide ? '; grid-column: 1 / -1' : ''),
+        mediaStyle: 'background: ' + c.tint + '; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; ' + (wide ? 'flex: 3 1 520px; min-height: 420px' : 'height: 300px') + (c.phone ? '; padding: 28px 28px 0' : ''),
+        imgStyle: c.phone ? 'display: block; height: 100%; max-height: 272px; width: auto; border-radius: 18px 18px 0 0' : 'display: block; width: 100%; height: 100%; object-fit: cover'
+      };
+    });
+    const seg = (a) => 'min-height: 40px; padding: 0 14px; border: 0; border-radius: 7px; font-size: 15px; ' + (a ? 'background: #F5F5F5; color: #0A0A0B; font-weight: 600' : 'background: transparent; color: #BDBDC2');
+    return {
+      chips, shown,
+      countLabel: shown.length + ' de 4',
+      isRich: s.view === 'rich', isList: s.view === 'list',
+      richStyle: seg(s.view === 'rich'), listStyle: seg(s.view === 'list'),
+      setRich: () => this.setState({ view: 'rich' }), setList: () => this.setState({ view: 'list' }),
+      copyLabel: s.copied ? 'Copiado' : 'Copiar correo',
+      copyLabelLong: s.copied ? 'Copiado' : 'Copiar mi correo',
+      toastText: s.copied ? 'Correo copiado: kimmothyxiii@gmail.com' : '',
+      copy: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText('kimmothyxiii@gmail.com'); } catch (e) {}
+        this.setState({ copied: true });
+        clearTimeout(this.t); this.t = setTimeout(() => this.setState({ copied: false }), 2400);
+      },
+      toastStyle: 'position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 12px 18px; border-radius: 10px; background: #F5F5F5; color: #0A0A0B; font-size: 15px; font-weight: 500; transition: opacity .2s; pointer-events: none; opacity: ' + (s.copied ? '1' : '0')
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+}
+</script>
+</body>
+</html>

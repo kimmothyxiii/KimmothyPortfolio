@@ -1,0 +1,142 @@
+/* Tokens: canvas "Portfolio — Rediseño UX" (paleta ampliada). Ver DESIGN.md. */
+:root {
+  /* base oscura */
+  --ink: #0a0a0b;
+  --surface: #151517;
+  --surface-2: #111113;
+  --line: #2a2a2e;
+  --line-soft: #222226;
+  --text: #f5f5f5;
+  --text-2: #bdbdc2; /* 9.8:1 sobre --surface */
+  /* base clara (lectura) */
+  --paper: #f4f3ef;
+  --paper-surface: #ffffff;
+  --paper-line: #d8d7d2;
+  --paper-text: #0a0a0b;
+  --paper-text-2: #4a4a52; /* 7.9:1 sobre --paper */
+  --line-strong: #4a4a52; /* borde en hover; mismo tono que --paper-text-2 */
+  /* marca: único acento de acción */
+  --lila: #c4b5fd;
+  --violet: #7c3aed; /* botón, blanco 5.7:1 */
+  --violet-hover: #6d28d9; /* botón en hover */
+  --violet-text: #6d28d9; /* enlaces en claro, 7.1:1 */
+  --on-violet: #ffffff; /* texto sobre --violet */
+  /* estados */
+  --st-entregado: #c4b5fd;
+  --st-desarrollo: #fbbf24;
+  --st-prototipo: #93c5fd;
+  --st-curso-claro: #1d4ed8;
+  --st-error: #b42318;
+  /* color de proyecto (solo fondos) */
+  --p-desvan: #1e3550;
+  --p-gymstars: #b4232c;
+  --p-menu: #2b6f7a;
+  --p-xiii: #5b21b6;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --radius-xl: 14px;
+  --wrap: 1200px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --header-h: 69px;
+
+  /* movimiento (ver BLUEPRINT.md, sección Movimiento) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* entradas: llega rápido y frena largo */
+  --ease-out-soft: cubic-bezier(0.25, 1, 0.5, 1);  /* texto, hovers */
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);        /* salidas */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);   /* de A a B en pantalla */
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);  /* solo piezas pequeñas */
+  --dur-micro: 160ms;
+  --dur-s: 280ms;
+  --dur-m: 500ms;
+  --dur-l: 700ms;
+
+  --font-body: var(--f-dm-sans), system-ui, sans-serif;
+  --font-display: var(--f-roboto-condensed), 'Arial Narrow', sans-serif;
+  --font-serif: var(--f-dm-serif), Georgia, serif;
+  --font-mono: var(--f-mono), ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--lila); }
+a:hover { color: var(--text); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lila); outline-offset: 3px; }
+.light :focus-visible { outline-color: var(--violet-text); }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
+.display { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; line-height: 0.95; letter-spacing: 0.005em; }
+.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+.muted { color: var(--text-2); }
+.light { background: var(--paper); color: var(--paper-text); }
+.light a { color: var(--violet-text); }
+.light a:hover { color: var(--paper-text); }
+.light .muted { color: var(--paper-text-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 100;
+  padding: 10px 16px; border-radius: var(--radius-m);
+  background: var(--text); color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border-radius: 8px;
+  border: 1px solid var(--line); background: transparent; color: var(--text);
+  text-decoration: none; font-size: 16px; font-weight: 500;
+  transition:
+    background-color var(--dur-s) var(--ease-out-soft),
+    border-color var(--dur-s) var(--ease-out-soft),
+    color var(--dur-s) var(--ease-out-soft),
+    transform var(--dur-s) var(--ease-out-soft);
+}
+.btn--primary { background: var(--violet); border-color: var(--violet); color: var(--on-violet); font-weight: 600; }
+.btn--light { background: var(--text); border-color: var(--text); color: var(--ink); font-weight: 600; }
+.btn--s { min-height: 44px; padding: 0 16px; font-size: 15px; }
+
+/* barrido de luz: solo primario y claro. Overflow y aislamiento para que el brillo no salga del botón */
+.btn--primary, .btn--light { position: relative; overflow: hidden; isolation: isolate; }
+/* z-index -1 dentro del contexto aislado: el brillo queda sobre el fondo y bajo el texto */
+.btn--primary::after, .btn--light::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* --on-violet es blanco (#fff) y no hay token de blanco con alfa: color-mix lo deja al 18 % */
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--on-violet) 18%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+/* hovers solo con puntero: en táctil no quedan estados pegados */
+@media (hover: hover) {
+  .btn:hover { border-color: var(--line-strong); color: var(--text); }
+  .btn--primary:hover { background: var(--violet-hover); border-color: var(--violet-hover); color: var(--on-violet); transform: translateY(-1px); }
+  .btn--light:hover { background: var(--paper-surface); color: var(--ink); transform: translateY(-1px); }
+  /* al entrar el brillo cruza; al salir no tiene transición y vuelve a su posición fuera del botón */
+  .btn--primary:hover::after, .btn--light:hover::after {
+    transform: translateX(120%);
+    transition: transform var(--dur-l) var(--ease-out);
+  }
+}
+/* presionado: se hunde un poco, respuesta rápida */
+.btn:active { transform: scale(0.97); transition-duration: var(--dur-micro); }
+
+/* secciones */
+.section { padding-block: clamp(56px, 8vw, 88px); border-top: 1px solid var(--line-soft); }
+.section-title { font-size: clamp(40px, 6vw, 52px); }

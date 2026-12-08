@@ -1,0 +1,30 @@
+{
+  "name": "portafolio-kim",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 8720",
+    "build": "next build",
+    "start": "npx serve out -l 8721",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "postbuild": "node scripts/flatten-segments.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "serve": "14.2.8",
+    "typescript": "5.9.3"
+  }
+}
