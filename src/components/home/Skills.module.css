@@ -1,13 +1,26 @@
+/*
+ * Skills · estilos de la sección "Habilidades"
+ * Qué hace: frase destacada, dos tarjetas lado a lado (se apilan en pantallas chicas) y una cuadrícula de herramientas.
+ * Dónde se usa: Skills.tsx (CSS Module: styles.nombre).
+ * Cómo funciona:
+ *   - auto-fit + minmax(min(100%, 420px), 1fr): el navegador pone tantas columnas de al menos 420 px como quepan.
+ *     min(100%, …) evita que una columna sea más ancha que la pantalla en celular.
+ *   - El hover de las tarjetas va dentro de @media (hover: hover) para que no quede pegado en táctil.
+ */
+
+/* Sección con línea arriba para separarla de la anterior */
 .section {
   border-top: 1px solid var(--line-soft);
 }
 
+/* Contenedor centrado con el ancho máximo de la página */
 .inner {
   max-width: var(--wrap);
   margin: 0 auto;
   padding: clamp(56px, 8vw, 80px) var(--gutter);
 }
 
+/* Título en mayúsculas de fuente de display */
 .title {
   margin: 0;
   font-family: var(--font-display);
@@ -17,6 +30,7 @@
   line-height: 1;
 }
 
+/* Frase destacada: fuente serif, cursiva y en color lila. clamp: crece con la pantalla. */
 .quote {
   margin: 20px 0 0;
   max-width: 820px;
@@ -28,12 +42,14 @@
   color: var(--lila);
 }
 
+/* Párrafo de introducción */
 .intro {
   margin: 16px 0 0;
   max-width: 640px;
   color: var(--text-2);
 }
 
+/* Dos tarjetas: margin-top separa de la introducción. */
 .split {
   margin-top: 44px;
   display: grid;
@@ -41,6 +57,7 @@
   gap: 24px;
 }
 
+/* Tarjeta: borde y padding. min-width 0 evita que el contenido la empuje. */
 .card {
   min-width: 0;
   border: 1px solid var(--line);
@@ -49,32 +66,38 @@
 }
 
 /* revelado con stagger; el borde cambia en hover sin elevación */
+/* Stagger: cada tarjeta espera --i × 60 ms antes de aparecer */
 .card[data-reveal] {
   transition:
     opacity var(--dur-m) var(--ease-out-soft) calc(var(--i, 0) * 60ms),
     transform var(--dur-l) var(--ease-out) calc(var(--i, 0) * 60ms),
     border-color var(--dur-s) var(--ease-out-soft) 0ms;
 }
+/* Solo con puntero (hover: hover): el borde cambia al pasar el mouse */
 @media (hover: hover) {
   .card:hover { border-color: var(--line-strong); }
 }
 
+/* Segunda tarjeta: fondo de superficie. La primera queda con el fondo de la sección. */
 .cardAlt {
   background: var(--surface);
 }
 
+/* Título de la tarjeta */
 .cardTitle {
   margin: 0 0 4px;
   font-size: 22px;
   font-weight: 600;
 }
 
+/* Subtítulo de la tarjeta */
 .cardSub {
   margin: 0 0 16px;
   font-size: 15px;
   color: var(--text-2);
 }
 
+/* Lista sin viñetas (list-style none). La línea de arriba separa del subtítulo. */
 .list {
   margin: 0;
   padding: 0;
@@ -82,15 +105,18 @@
   border-top: 1px solid var(--line);
 }
 
+/* Un elemento de la lista. La línea inferior separa cada uno. */
 .item {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 
+/* Texto en negrita del elemento ("El Desván:") */
 .item b {
   font-weight: 600;
 }
 
+/* Cuadrícula de herramientas: columnas de al menos 250 px. margin-top 48 px: separa de las tarjetas. */
 .tools {
   margin: 48px 0 0;
   display: grid;
@@ -98,15 +124,18 @@
   gap: 28px 32px;
 }
 
+/* Cada bloque término + definición */
 .tools > div {
   min-width: 0;
 }
 
+/* Nombre del área (Investigación, Código...) */
 .term {
   margin-bottom: 8px;
   font-weight: 600;
 }
 
+/* Texto con las herramientas del área */
 .def {
   margin: 0;
   font-size: 16px;

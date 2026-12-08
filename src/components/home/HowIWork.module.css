@@ -1,7 +1,16 @@
+/*
+ * HowIWork · estilos de "Cómo trabajo"
+ * Qué hace: dos columnas que se acomodan solas (flex-wrap): texto a la izquierda, leyenda y pasos a la derecha.
+ * Dónde se usa: HowIWork.tsx (CSS Module: styles.nombre).
+ * Cómo funciona: los colores --paper-* son los del fondo claro de la clase .light (globals.css).
+ */
+
+/* La sección toma el color de texto claro; el fondo lo pone la clase .light en el TSX. */
 .section {
   color: var(--paper-text);
 }
 
+/* Contenedor. flex-wrap: las dos columnas bajan a otra línea si no caben. gap: separación entre ellas. */
 .inner {
   max-width: var(--wrap);
   margin: 0 auto;
@@ -11,11 +20,13 @@
   gap: 48px;
 }
 
+/* Columna de texto. flex: 1 1 320px = crece, puede encogerse y pide 320 px antes de bajar de línea. */
 .about {
   flex: 1 1 320px;
   min-width: 0;
 }
 
+/* Título grande, en la fuente de display y en mayúsculas (igual que los otros títulos de sección) */
 .title {
   margin: 0;
   font-family: var(--font-display);
@@ -25,27 +36,33 @@
   line-height: 1;
 }
 
+/* Frase principal */
 .lead {
   margin: 20px 0 0;
   font-size: 19px;
 }
 
+/* Frase secundaria, en el color de texto de fondo claro, más tenue */
 .note {
   margin: 16px 0 0;
   color: var(--paper-text-2);
 }
 
+/* Columna de leyenda y pasos. flex: 999 1 560px: casi siempre ocupa el espacio sobrante y pide 560 px. */
 .process {
   flex: 999 1 560px;
   min-width: 0;
 }
 
+/* Frase encima de la leyenda */
 .legendIntro {
   margin: 0 0 16px;
   font-size: 15px;
   color: var(--paper-text-2);
 }
 
+/* Las tres etiquetas en cuadrícula. auto-fit + minmax: tantas columnas de al menos 200 px como quepan. */
+/* min(100%, 200px): en pantallas muy chicas la columna no pasa del ancho disponible. */
 .legend {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
@@ -53,6 +70,7 @@
   margin-bottom: 36px;
 }
 
+/* Tarjeta de una etiqueta. Fondo y borde de superficie clara. */
 .legendItem {
   min-width: 0;
   background: var(--paper-surface);
@@ -61,11 +79,13 @@
   padding: 16px;
 }
 
+/* Explicación debajo de la etiqueta */
 .legendText {
   margin: 8px 0 0;
   font-size: 15px;
 }
 
+/* Lista de pasos. list-style: none quita los puntos; gap: 0 32px = sin espacio vertical, 32 px horizontal. */
 .steps {
   margin: 0;
   padding: 0;
@@ -76,16 +96,19 @@
   border-top: 1px solid var(--paper-line);
 }
 
+/* Un paso: la línea inferior separa cada uno. */
 .step {
   min-width: 0;
   padding: 14px 0;
   border-bottom: 1px solid var(--paper-line);
 }
 
+/* Nombre del paso ("1. Problema.") en semibold */
 .step b {
   font-weight: 600;
 }
 
+/* Descripción del paso, más tenue */
 .stepNote {
   color: var(--paper-text-2);
 }

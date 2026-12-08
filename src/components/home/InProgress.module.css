@@ -1,13 +1,25 @@
+/*
+ * InProgress · estilos de la sección "En curso"
+ * Qué hace: tarjetas de estudio en cuadrícula, con borde que cambia al pasar el puntero y una barra de avance.
+ * Dónde se usa: InProgress.tsx (CSS Module: styles.nombre).
+ * Cómo funciona:
+ *   - La barra usa scaleX (estirar en horizontal) y la variable --p: 0 deja la barra vacía, 1 la llena.
+ *   - :global(.js) es la clase que pone el script de layout.tsx en <html>. Sin JS, la barra queda en su valor final.
+ */
+
+/* Sección: línea arriba para separarla de la sección anterior */
 .section {
   border-top: 1px solid var(--line-soft);
 }
 
+/* Contenedor centrado con el ancho máximo de la página */
 .inner {
   max-width: var(--wrap);
   margin: 0 auto;
   padding: clamp(56px, 8vw, 72px) var(--gutter);
 }
 
+/* Título en la fuente serif y cursiva (distinto a los títulos en mayúsculas de otras secciones) */
 .title {
   margin: 0 0 8px;
   font-family: var(--font-serif);
@@ -17,18 +29,21 @@
   line-height: 1.1;
 }
 
+/* Frase de introducción. max-width 560 px: líneas cortas. */
 .intro {
   margin: 0 0 32px;
   max-width: 560px;
   color: var(--text-2);
 }
 
+/* Tarjetas en cuadrícula: auto-fit + minmax(…, 340px): tantas columnas de 340 px como quepan. */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
 
+/* Una tarjeta de estudio. min-width: 0 evita que el contenido largo la empuje fuera de su columna. */
 .study {
   min-width: 0;
   background: var(--surface);
@@ -38,16 +53,19 @@
 }
 
 /* revelado con stagger; el borde cambia en hover sin elevación */
+/* Stagger: cada tarjeta espera un poco más (--i × 60 ms) antes de aparecer. */
 .study[data-reveal] {
   transition:
     opacity var(--dur-m) var(--ease-out-soft) calc(var(--i, 0) * 60ms),
     transform var(--dur-l) var(--ease-out) calc(var(--i, 0) * 60ms),
     border-color var(--dur-s) var(--ease-out-soft) 0ms;
 }
+/* @media (hover: hover): solo se aplica en dispositivos con puntero. En celular, el hover se queda pegado tras tocar. */
 @media (hover: hover) {
   .study:hover { border-color: var(--line-strong); }
 }
 
+/* Fila con la etiqueta del estudio y la fecha. flex-wrap: si no caben, la fecha baja a otra línea. */
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -57,18 +75,21 @@
   color: var(--text-2);
 }
 
+/* Nombre del estudio */
 .studyTitle {
   margin: 10px 0 6px;
   font-size: 20px;
   font-weight: 600;
 }
 
+/* Descripción del estudio */
 .body {
   margin: 0;
   font-size: 16px;
   color: var(--text-2);
 }
 
+/* Pista de la barra: el fondo gris. overflow hidden recorta la barra de relleno a sus bordes redondeados. */
 .track {
   margin-top: 18px;
   height: 6px;
@@ -78,6 +99,7 @@
 }
 
 /* la barra se llena (scaleX) cuando su tarjeta se revela; sin JS se ve ya en su valor */
+/* transform-origin 0: la barra crece desde la izquierda. scaleX(var(--p, 0)): --p viene del TSX (done / total). */
 .fill {
   height: 6px;
   width: 100%;
@@ -85,12 +107,15 @@
   border-radius: 3px;
   transform-origin: 0 50%;
   transform: scaleX(var(--p, 0));
+  /* el relleno empieza 200 ms después para que se note después de que aparece la tarjeta */
   transition: transform var(--dur-l) var(--ease-out) 200ms;
 }
+/* Con JS y antes de que la tarjeta se revele (sin data-revealed), la barra está vacía (scaleX 0). */
 :global(.js) .study:not([data-revealed]) .fill {
   transform: scaleX(0);
 }
 
+/* Texto del contador ("0 de 5 sesiones") */
 .count {
   margin: 8px 0 0;
   font-size: 14px;

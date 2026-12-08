@@ -1,2 +1,9 @@
+/*
+ * Estilos de la página 404 (CSS Modules: los nombres son locales al archivo y no chocan con otros).
+ * Solo separan los bloques de texto y el botón del título.
+ */
+
+/* separa el párrafo del título */
 .text { margin-top: 16px; }
+/* separa el botón del párrafo */
 .actions { margin-top: 24px; }

@@ -1,4 +1,11 @@
+/**
+ * Prueba: sin scroll horizontal en móvil (360 px).
+ * Qué comprueba: en cada página, el ancho del documento no supera el ancho de la ventana.
+ * Por qué: un bloque más ancho que la pantalla obliga a deslizar a los lados, y eso se nota como
+ * un error de diseño en teléfonos.
+ */
 import { test, expect } from '@playwright/test';
+// las mismas rutas que smoke.spec.ts: la portada y los cuatro proyectos
 const PROJECT_PATHS = [
   '/proyectos/el-desvan/',
   '/proyectos/gymstars/',

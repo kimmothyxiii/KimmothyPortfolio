@@ -1,5 +1,15 @@
+/*
+ * Footer · estilos del pie de página. Clases en Footer.tsx como `styles`.
+ */
+
+/* Franja superior fina y fondo oscuro (var(--ink), color base del sitio). */
 .footer { border-top: 1px solid var(--line-soft); background: var(--ink); }
+/* Título a la izquierda y botones a la derecha. flex-wrap: en celular los botones bajan de línea.
+   align-items flex-end alinea el título y los botones por abajo. padding-block: 80 px arriba, 48 px abajo. */
 .inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; padding-block: 80px 48px; }
+/* clamp(mínimo, ideal, máximo): el título crece con la pantalla entre 48 px y 64 px. */
 .title { font-size: clamp(48px, 8vw, 64px); line-height: 1; }
+/* Botones en fila que se envuelven. El gap 12 px separa los botones. */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Texto legal pequeño y en color secundario (var(--text-2)). */
 .legal { padding-bottom: 32px; font-size: 14px; color: var(--text-2); }

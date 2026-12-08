@@ -1,29 +1,53 @@
-/* Entradas al hacer scroll y utilidades de movimiento.
-   Solo transform y opacity. Sin JS (sin .js en <html>) todo se ve; con movimiento reducido, también.
-   Los componentes que además tienen hover definen su propia transición con [data-reveal] más específico. */
+/*
+ * Sistema de aparición al hacer scroll (y foco de luz del cursor).
+ *
+ * Qué hace: los bloques marcados con data-reveal se desvanecen y suben 20 px al entrar en pantalla.
+ * Dónde se usa: layout.tsx lo importa; RevealRoot.tsx hace el trabajo con JavaScript.
+ * Cómo funciona:
+ * - html.js: clase que el script del <head> de layout.tsx pone en <html> antes de pintar.
+ * - [data-reveal]: marca en el elemento. RevealRoot le pone data-revealed al entrar en pantalla.
+ * - Mientras no tenga data-revealed, el elemento está oculto. Solo si existe html.js.
+ * - Solo se anima transform y opacity: el navegador los mueve sin recalcular el diseño.
+ * Respaldo sin JS: sin html.js nada queda oculto, porque la regla de ocultar exige esa clase.
+ * Ojo: si RevealRoot no corre, el script del <head> quita html.js a los 4 s.
+ */
 
-/* Entradas al hacer scroll. RevealRoot pone data-revealed al entrar en pantalla.
-   La opacidad dura menos que el movimiento a propósito. */
+/* --- Entradas al hacer scroll ---
+ * Estado inicial (oculto): opacidad 0 y 20 px abajo. Solo aplica si html tiene la clase js.
+ * :not([data-revealed]) deja de aplicar en cuanto RevealRoot marca el elemento.
+ */
 html.js [data-reveal]:not([data-revealed]) {
   opacity: 0;
   transform: translateY(20px);
 }
+/* La transición de la entrada. La opacidad dura menos que el movimiento a propósito.
+ * --i (índice) es un número que escribe el componente en cada elemento: cada uno espera 60 ms más
+ * que el anterior, así las tarjetas entran en cascada. Sin --i, el valor es 0. */
 [data-reveal] {
   transition:
     opacity var(--dur-m) var(--ease-out-soft) calc(var(--i, 0) * 60ms),
     transform var(--dur-l) var(--ease-out) calc(var(--i, 0) * 60ms);
 }
+
+/* prefers-reduced-motion: quien pidió menos movimiento ve el contenido directamente, sin desvanecer
+ * ni subir. El contenido sigue apareciendo, solo sin animación. */
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal]:not([data-revealed]) { opacity: 1; transform: none; }
 }
-/* al imprimir o guardar en PDF todo se ve, sin desplazamientos */
+
+/* --- Impresión ---
+ * Al imprimir o guardar en PDF no hay scroll: todo debe verse. Se quitan las transiciones y el foco de luz. */
 @media print {
   [data-reveal], [data-reveal]:not([data-revealed]) { opacity: 1 !important; transform: none !important; transition: none !important; }
   .spot::before { display: none; }
 }
 
-/* Foco de luz que sigue al cursor (CSS: JS escribe --mx y --my con spotlightMove).
-   Va detrás del contenido y no bloquea clics. */
+/* --- Foco de luz ---
+ * Un halo que sigue al cursor. JS escribe las variables --mx y --my (spotlight.ts) con la posición.
+ * Va detrás del contenido y no bloquea clics (pointer-events: none).
+ */
+
+/* .spot crea un contexto de apilamiento (isolation) para que ::before quede contenido en el elemento */
 .spot { position: relative; isolation: isolate; }
 .spot::before {
   content: '';

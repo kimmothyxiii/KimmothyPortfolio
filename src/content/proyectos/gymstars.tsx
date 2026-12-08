@@ -1,8 +1,27 @@
+/**
+ * gymstars.tsx · caso de estudio: Gymstars (producto propio, en desarrollo)
+ *
+ * Qué hace: contenido completo de la página del caso Gymstars: una app para ir al gym con amigos, con un
+ * ranking que premia la constancia y no el peso. Está en desarrollo: la fase 1 de 7 está terminada.
+ * Dónde se usa: src/content/proyectos/index.ts (slug 'gymstars'). Se muestra en /proyectos/gymstars/.
+ * Cómo funciona:
+ *   - Exporta por defecto Body, que devuelve CaseShell con los datos del caso.
+ *   - summary, lede y steps se pasan como props. Aquí el índice (steps) va inline en el JSX.
+ *   - Step: un paso numerado. Claim: afirmación con su etiqueta (kind: dato, idea o curso).
+ *     Gap: algo pendiente o en curso (con título opcional). Note: nota final sin etiqueta.
+ *   - Facts: la ficha de datos. Sus valores pueden llevar Claim dentro.
+ * Ojo: el caso es de un producto en desarrollo. Cada resultado debe ser "Dato" (ya existe) o estar como
+ * "En curso" o "Pendiente". No conviene escribir resultados de uso: todavía no hay usuarios.
+ * Ojo: la nota final (Note) cita a openGym como base. El texto dice que no es una versión oficial.
+ */
+
 import { getProject } from '@/content/projects';
 import { CaseShell, Claim, Facts, Figure, FigureRow, Gap, Note, Step, Sub } from '@/components/case';
 
+// Proyecto de projects.ts. El ! dice a TypeScript que existe (se garantiza con el slug).
 const project = getProject('gymstars')!;
 
+/** Página del caso. Body es el componente que carga la ruta /proyectos/gymstars/. */
 export default function Body() {
   return (
     <CaseShell
@@ -28,6 +47,7 @@ export default function Body() {
         { id: 'cambio', label: 'Qué cambió' },
       ]}
     >
+      {/* Facts: ficha del proyecto. El campo Estado lleva dos afirmaciones con etiqueta dentro de value. */}
       <Facts
         items={[
           { label: 'Desde', value: 'Noviembre de 2026' },
@@ -44,6 +64,7 @@ export default function Body() {
         ]}
       />
 
+      {/* tres capturas de la app, en modo invitado. FigureRow las pone en fila. */}
       <FigureRow>
         <Figure
           src="/img/gym-entrada.webp"
@@ -66,15 +87,18 @@ export default function Body() {
       </FigureRow>
       <Claim kind="dato">Capturas de la app en un celular, en modo invitado. Entrar sin cuenta fue una decisión: probarla no debe costar un registro.</Claim>
 
+      {/* Paso 01. Idea: lo que creo y todavía no he confirmado. */}
       <Step id="problema" n="01" kicker="Problema" title="Las apps registran, pero no ayudan a volver">
         <Claim kind="idea">Creo que la gente deja de ir aunque tenga cada serie anotada, porque nada la empuja a volver la semana siguiente. Todavía no lo confirmo con nadie.</Claim>
       </Step>
 
+      {/* Paso 02 */}
       <Step id="quien" n="02" kicker="A quién afecta" title="Grupos chicos de amigos con una meta sana">
         <Claim kind="idea">No es para atletas ni para desconocidos. Es para decenas de personas que se conocen y quieren ponerse en forma juntas.</Claim>
         <Claim kind="dato">Por eso no hay ranking global: solo grupos privados por invitación.</Claim>
       </Step>
 
+      {/* Paso 03. Gap con label "En curso": la entrevista está en marcha. */}
       <Step id="investigacion" n="03" kicker="Qué investigué" title="Qué ya existía y qué no debía premiar">
         <ul>
           <Claim kind="dato" as="li">openGym ya resolvía bien el registro de entrenamientos. Decidí partir de ahí en lugar de rehacerlo, y separar con claridad qué es suyo y qué es mío.</Claim>
@@ -86,6 +110,7 @@ export default function Body() {
         </Gap>
       </Step>
 
+      {/* Paso 04. Decisiones de diseño, cada una con un Sub y su Claim. */}
       <Step id="decisiones" n="04" kicker="Qué decidí y por qué" title="El ranking mide constancia, no fuerza">
         <Sub>Cien puntos por semana, iguales para todos</Sub>
         <Claim kind="dato">60 por cumplir los entrenamientos que tú mismo planeaste, 30 por cumplir tus macros y 10 por pesarte una vez. Alguien que empieza puede ganarle a alguien que levanta el doble, porque compite contra su propio plan.</Claim>
@@ -109,17 +134,20 @@ export default function Body() {
         <Claim kind="dato">Las ligas van de “Ladrillo Mojado” a Diamante y las temporadas siguen las estaciones del año.</Claim>
       </Step>
 
+      {/* Paso 05. Dato: pruebas automáticas de las reglas. Idea: las pruebas no miden motivación. */}
       <Step id="prueba" n="05" kicker="Cómo lo probé" title="Con pruebas de código; falta probarlo con personas">
         <Claim kind="dato">Las reglas de puntos, ligas y macros son funciones con pruebas automáticas, así que sé que el cálculo hace lo que dice el diseño.</Claim>
         <Claim kind="idea">Las pruebas no dicen si las reglas motivan. Para eso están las entrevistas y, después, un grupo usando la app unas semanas.</Claim>
       </Step>
 
+      {/* Paso 06 */}
       <Step id="cambio" n="06" kicker="Qué cambió" title="Todavía nada para los usuarios">
         <Claim kind="dato">La fase 1 está terminada: la base de openGym con la marca Gymstars, imágenes libres y las reglas del ranking con sus pruebas.</Claim>
         <Claim kind="curso">La identidad visual, estilo cómic en rojo y negro, va en curso.</Claim>
         <Claim kind="dato">El ranking entre amigos aún no está disponible.</Claim>
         <Gap label="Pendiente">Capturas de lo que ya funciona y un flujo explicado paso a paso (registrar un entrenamiento).</Gap>
       </Step>
+      {/* Note: nota final sin etiqueta de origen (ver parts.tsx) */}
       <Note>Gymstars parte de openGym, de Duarte Santos. No es una versión oficial.</Note>
     </CaseShell>
   );

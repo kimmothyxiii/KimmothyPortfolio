@@ -1,8 +1,28 @@
+/**
+ * el-desvan.tsx · caso de estudio: El Desván (cliente real)
+ *
+ * Qué hace: contenido completo de la página del caso El Desván: marca, carta, empaque y web para una
+ * cafetería con librería en Guadalupe, Zacatecas.
+ * Dónde se usa: src/content/proyectos/index.ts (slug 'el-desvan'). Se muestra en /proyectos/el-desvan/.
+ * Cómo funciona:
+ *   - Exporta por defecto Body, un componente que devuelve CaseShell con los datos del caso.
+ *   - CaseShell pone la barra superior, la portada, el índice de pasos y la tarjeta "Siguiente proyecto".
+ *     Este archivo solo pone el contenido.
+ *   - summary: las cuatro celdas de la portada (Problema, Mi papel, Decisión clave y Resultado).
+ *   - steps: el índice. Cada id debe coincidir con el id de un <Step>.
+ *   - Step: un paso numerado. Claim: una afirmación con su etiqueta (kind: dato, idea o curso).
+ *     Gap: algo pendiente. Figure: imagen con pie. Numbers: cifras grandes. Sub: subtítulo dentro de un paso.
+ *   - Las rutas de imagen empiezan con /img/ y pasan por asset() en el componente Figure.
+ * Ojo: los <p> sueltos no llevan etiqueta; revisa que cada afirmación tenga Claim.
+ */
+
 import { getProject } from '@/content/projects';
 import { CaseShell, Claim, Facts, Figure, FigureRow, Gap, Numbers, Step, Sub } from '@/components/case';
 
+// Proyecto de projects.ts. El ! dice a TypeScript que existe (se garantiza con el slug).
 const project = getProject('el-desvan')!;
 
+// Índice del caso. id debe coincidir con el id de cada <Step>; label es el texto del índice.
 const steps = [
   { id: 'problema', label: 'Problema' },
   { id: 'quien', label: 'A quién afecta' },
@@ -12,12 +32,14 @@ const steps = [
   { id: 'cambio', label: 'Qué cambió' },
 ];
 
+/** Página del caso. Body es el componente que carga la ruta /proyectos/el-desvan/. */
 export default function Body() {
   return (
     <CaseShell
       project={project}
       lede="Marca, sistema de diseño, carta, empaque y web para una cafetería con librería en Guadalupe, Zacatecas."
       steps={steps}
+      // summary: el texto de las cuatro celdas de la portada. decision y result llevan etiqueta porque son afirmaciones.
       summary={{
         problem: 'Cada pieza se veía de un lugar distinto. No había reglas.',
         role: 'Todo el diseño, solo. Investigación, marca, impresos y web.',
@@ -34,6 +56,7 @@ export default function Body() {
         ),
       }}
     >
+      {/* Facts: la ficha de datos del proyecto (etiqueta y valor) */}
       <Facts
         items={[
           {
@@ -42,6 +65,7 @@ export default function Body() {
           },
         ]}
       />
+      {/* eager: la primera imagen de la página se carga de inmediato */}
       <Figure
         src="/img/desvan-mock-menu.webp"
         alt="Carta A5 de El Desván con una ficha de temporada colgada de una argolla de latón"
@@ -50,6 +74,7 @@ export default function Body() {
         eager
       />
 
+      {/* Paso 01. Step recibe id (ancla y índice), n (número), kicker (etiqueta chica) y title. */}
       <Step id="problema" n="01" kicker="Problema" title="La marca se veía distinta en cada pieza">
         <p>El cliente describió tres problemas al empezar:</p>
         <ul>
@@ -67,6 +92,7 @@ export default function Body() {
         />
       </Step>
 
+      {/* Paso 02 */}
       <Step id="quien" n="02" kicker="A quién afecta" title="Al equipo que aplica la marca y a quien busca el local">
         <Claim kind="dato">
           <strong>El equipo del negocio.</strong> Son quienes hacen las publicaciones, piden impresiones y cambian la carta.
@@ -85,6 +111,7 @@ export default function Body() {
         </Claim>
       </Step>
 
+      {/* Paso 03. Sub es un subtítulo dentro del paso; Gap marca algo que no se hizo. */}
       <Step id="investigacion" n="03" kicker="Qué investigué" title="Los planos del local, lo que dijo el cliente y lo que faltaba">
         <Sub>Inventario del espacio</Sub>
         <Claim kind="dato">
@@ -108,6 +135,7 @@ export default function Body() {
         </Gap>
       </Step>
 
+      {/* Paso 04. Numbers muestra cifras grandes; tone "bad" marca la cifra que estaba mal medida. */}
       <Step id="decisiones" n="04" kicker="Qué decidí y por qué" title="Cuatro decisiones y sus razones">
         <Numbers
           label="Contraste del color aqua"
@@ -149,6 +177,7 @@ export default function Body() {
           una argolla de latón. Cuando cambia la temporada solo se imprime una ficha nueva. La idea de la ficha también conecta
           con los libros.
         </Claim>
+        {/* FigureRow: dos o tres figuras lado a lado; en celular se apilan */}
         <FigureRow>
           <Figure
             src="/img/desvan-menu-a5.webp"
@@ -179,6 +208,7 @@ export default function Body() {
         <Gap label="Pendiente">Capturas de la web en celular y escritorio.</Gap>
       </Step>
 
+      {/* Paso 05 */}
       <Step id="prueba" n="05" kicker="Cómo lo probé" title="Con el cliente, con mediciones y, ahora, con personas">
         <Sub>Rondas con el cliente</Sub>
         <Claim kind="dato">
@@ -204,6 +234,7 @@ export default function Body() {
         </Claim>
 
         <Sub>Prueba con usuarios</Sub>
+        {/* Gap: prueba pendiente. Sus resultados todavía no existen, así que no hay cifras. */}
         <Gap title="Prueba moderada con 5 personas y 3 tareas:">
           encontrar una bebida en la carta, saber si el local está abierto ahora y llegar al local. Voy a medir si completan
           cada tarea, cuánto tardan y dónde dudan. Aquí van a ir los resultados reales, el problema que más se repita y el
@@ -211,6 +242,7 @@ export default function Body() {
         </Gap>
       </Step>
 
+      {/* Paso 06: qué cambió. Las figuras muestran el resultado: web, caja y etiqueta. */}
       <Step id="cambio" n="06" kicker="Qué cambió" title="Una marca que el equipo puede aplicar sin mí">
         <FigureRow>
           <Figure

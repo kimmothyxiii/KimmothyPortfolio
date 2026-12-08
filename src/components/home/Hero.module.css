@@ -1,26 +1,44 @@
+/*
+ * Hero · estilos de la portada
+ * Qué hace: diseña la portada: columna única en celular y dos columnas desde 1040 px,
+ * tipografía del título y de las cifras, y la entrada animada al cargar.
+ * Dónde se usa: Hero.tsx. Las clases .visual, .glow, .flat y .canvas las usa HeroLogo.tsx.
+ * Cómo funciona:
+ *   - Es un CSS Module: al compilar, cada nombre de clase recibe un nombre único. En el TSX se usa como styles.nombre.
+ *   - :global(html.js) saca un selector del módulo para que coincida con la clase que pone el script de layout.tsx.
+ *   - Las variables --dur-l, --ease-out, --wrap, etc. están en src/app/globals.css.
+ * Ojo: con prefers-reduced-motion, globals.css reduce la duración de todas las animaciones a 0.01 ms.
+ * Esta hoja no tiene reglas propias para ese caso.
+ */
+
+/* Contenedor de la portada. Columna única; la altura mínima se ajusta en escritorio (ver @media). */
 .hero {
   position: relative;
   max-width: var(--wrap);
   margin: 0 auto;
+  /* clamp(mínimo, preferido, máximo): el padding crece con la pantalla sin pasar de 72 px arriba */
   padding: clamp(40px, 7vw, 72px) var(--gutter) clamp(48px, 7vw, 80px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr); /* minmax(0, 1fr): la columna puede achicarse sin desbordar */
   gap: 8px;
   align-items: center;
 }
 
+/* Bloque de texto. z-index 1 lo deja encima del logo cuando se superponen en escritorio. */
 .main {
   position: relative;
   z-index: 1;
   min-width: 0;
 }
 
+/* Lugar (Zacatecas, MX) */
 .place {
   margin: 0 0 20px;
   font-size: 15px;
   color: var(--text-2);
 }
 
+/* Título. Mayúsculas y peso 900 vienen de la fuente de display. */
 .title {
   margin: 0;
   font-family: var(--font-display);
@@ -28,13 +46,15 @@
   text-transform: uppercase;
   font-size: clamp(48px, 10vw, 80px);
   line-height: 0.94;
-  overflow-wrap: break-word;
+  overflow-wrap: break-word; /* parte una palabra larga en vez de salirse de la pantalla */
 }
 
+/* Cada palabra del título. inline-block la trata como una caja: la animación puede moverla (transform) y difuminarla (filter). */
 .word {
   display: inline-block;
 }
 
+/* Frase en cursiva de la fuente serif ("pensando en las personas.") */
 .line {
   margin: 10px 0 0;
   font-family: var(--font-serif);
@@ -45,6 +65,7 @@
   color: var(--lila);
 }
 
+/* Presentación. max-width 520 px: líneas de lectura cortas. */
 .lead {
   margin: 28px 0 0;
   max-width: 520px;
@@ -52,11 +73,13 @@
   color: var(--text-2);
 }
 
+/* Puesto. Se marca con más peso y color que el resto del texto. */
 .role {
   font-weight: 600;
   color: var(--text);
 }
 
+/* Fila de botones. flex-wrap: en celular, el segundo botón baja a otra línea. */
 .actions {
   margin-top: 36px;
   display: flex;
@@ -64,14 +87,17 @@
   gap: 12px;
 }
 
+/* El botón principal (sobre el fondo claro) lleva un espacio entre el nombre y el tiempo de lectura. */
 .primary {
   gap: 10px;
 }
 
+/* Botón secundario: letra un poco más grande */
 .secondary {
   font-size: 16px;
 }
 
+/* Tiempo de lectura dentro del botón: más tenue y sin negrita */
 .time {
   font-weight: 400;
   color: var(--paper-text-2);
@@ -82,11 +108,12 @@
   margin: 44px 0 0;
   max-width: 600px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* tres columnas iguales */
   gap: 0 24px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line); /* línea que separa las cifras del texto de arriba */
 }
 
+/* Una cifra: número y descripción en columna. padding-top separa de la línea de arriba. */
 .figure {
   display: flex;
   flex-direction: column;
@@ -94,6 +121,7 @@
   padding: 16px 0 0;
 }
 
+/* El número grande. tabular-nums: todos los dígitos ocupan el mismo ancho. */
 .num {
   margin: 0;
   font-family: var(--font-display);
@@ -104,6 +132,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Texto de la cifra */
 .figure dd {
   margin: 0;
   font-size: 15px;
@@ -111,30 +140,35 @@
   color: var(--text-2);
 }
 
+/* En celular (hasta 479 px): cada cifra es una fila, con el número a la izquierda y el texto a la derecha */
 @media (max-width: 479px) {
   .figures { grid-template-columns: minmax(0, 1fr); }
   .figure { flex-direction: row; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  /* 1ch es el ancho del carácter "0": el número ocupa un ancho fijo y el texto queda alineado */
   .num { width: 1ch; flex: none; font-size: 36px; text-align: center; }
 }
 
-/* logo 3D */
+/* logo 3D: el contenedor que HeroLogo usa. Alto con clamp: crece con el ancho sin pasar de 380 px. */
 .visual {
   position: relative;
   min-width: 0;
   height: clamp(240px, 64vw, 380px);
-  order: 2;
+  order: 2; /* en celular va después del texto (order 2 en el flex/grid) */
 }
 
+/* Halo violeta detrás del logo. translate3d usa la GPU. --gx y --gy los escribe HeroLogo.tsx con un lerp. */
 .glow {
   position: absolute;
-  inset: 8% 4%;
+  inset: 8% 4%; /* inset: atajo de top, right, bottom y left */
   border-radius: 50%;
+  /* closest-side: el degradado llega a transparente en el borde más cercano del círculo */
   background: radial-gradient(closest-side, color-mix(in srgb, var(--violet) 34%, transparent), transparent);
   transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
   transition: opacity var(--dur-l) var(--ease-out-soft);
   opacity: 0.55;
 }
 
+/* El logo plano (img) y el lienzo 3D (canvas) ocupan el mismo lugar. Solo uno se ve a la vez. */
 .flat,
 .canvas {
   position: absolute;
@@ -143,12 +177,14 @@
   height: 100%;
 }
 
+/* Logo plano: object-fit contain conserva la proporción; padding deja aire alrededor */
 .flat {
   object-fit: contain;
   padding: 14% 12%;
   transition: opacity var(--dur-m) var(--ease-out-soft);
 }
 
+/* Lienzo 3D: empieza invisible y un poco más chico (scale 0.96); aparece cuando HeroLogo pone data-ready */
 .canvas {
   display: block;
   opacity: 0;
@@ -156,24 +192,29 @@
   transition: opacity var(--dur-l) var(--ease-out-soft), transform var(--dur-l) var(--ease-out);
 }
 
+/* Con data-ready (la escena 3D ya se pintó): se oculta el plano y se muestra el lienzo */
 .visual[data-ready] .flat { opacity: 0; }
 .visual[data-ready] .canvas { opacity: 1; transform: none; }
 .visual[data-ready] .glow { opacity: 0.85; }
 
+/* Escritorio: dos columnas (texto 1.05 partes, logo 1 parte). La sección ocupa la pantalla sin pasar de 760 px. */
 @media (min-width: 1040px) {
   .hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: 24px;
+    /* min(): el menor de dos valores. svh: alto de la pantalla con la barra del navegador visible. */
     min-height: min(760px, calc(100svh - var(--header-h)));
   }
   .visual {
-    order: 0;
+    order: 0; /* en escritorio el logo vuelve a su lugar (columna derecha) */
     height: clamp(420px, 44vw, 600px);
+    /* margen negativo: el logo se extiende hacia el borde derecho de la pantalla */
     margin-right: calc(var(--gutter) * -1);
   }
 }
 
 /* entrada al cargar: enfoque (blur a nítido) y subida corta; solo con JS */
+/* @keyframes define una animación por pasos: from (inicio) y to (final). */
 @keyframes rise {
   from { opacity: 0; transform: translate3d(0, 22px, 0); }
   to { opacity: 1; transform: none; }
@@ -182,6 +223,13 @@
   from { filter: blur(10px); }
   to { filter: none; }
 }
+/*
+ * Se aplica solo si html tiene la clase js (la pone un script en layout.tsx).
+ * Sin JS, los elementos se ven en su estado final.
+ * animation: rise y focus corren a la vez. both: mantiene el estado final al terminar.
+ * backwards: aplica el estado inicial durante el retraso.
+ * --i * 45 ms: cada elemento arranca un poco después que el anterior.
+ */
 :global(html.js) .in,
 :global(html.js) .word {
   animation:
@@ -189,4 +237,5 @@
     focus var(--dur-m) var(--ease-out-soft) backwards;
   animation-delay: calc(var(--i, 0) * 45ms);
 }
+/* Las cifras (.figures) usan 0 ms en la segunda animación (focus): suben con rise, pero sin desenfoque. */
 :global(html.js) .figures { animation-duration: var(--dur-l), 0ms; }

@@ -1,3 +1,11 @@
+/*
+ * case/parts · estilos de las piezas de contenido. Clases en parts.tsx como `styles`.
+ * Usan las variables --paper-* porque se muestran sobre el fondo claro del cuerpo.
+ */
+
+/* scroll-margin-top: al ir a un paso desde el índice, deja espacio para el header y la barra pegajosa,
+   así el título no queda tapado. */
+/* 72 px ≈ alto de la barra del caso (.bar), que también es sticky bajo el header */
 .step { scroll-margin-top: calc(var(--header-h) + 72px); display: flex; flex-direction: column; gap: 16px; }
 .kicker { font-size: 14px; font-weight: 600; color: var(--paper-text-2); }
 .title { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(28px, 4vw, 36px); line-height: 1.15; }
@@ -17,6 +25,8 @@
 .figure img { width: 100%; height: auto; border-radius: var(--radius-m); border: 1px solid var(--paper-line); }
 .figure figcaption { margin-top: 8px; font-size: 14px; color: var(--paper-text-2); }
 
+/* Fila de figuras. auto-fit crea tantas columnas como quepan, de al menos 260 px (o el ancho total en celular).
+   min(100%, 260px) evita que una columna sea más ancha que su contenedor en pantallas muy angostas. */
 .row { display: grid; gap: 20px 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
 
 .numbers { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 32px; }

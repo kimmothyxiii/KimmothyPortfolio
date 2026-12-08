@@ -1,3 +1,13 @@
+/**
+ * Inicio · ruta "/"
+ *
+ * Qué hace: arma la página de inicio con sus cinco secciones, en orden.
+ * Dónde se usa: es la página que Next genera en out/index.html.
+ * Cómo funciona:
+ * - Cada sección es un componente de src/components/home/; esta página solo los pone en orden.
+ * - Las secciones se revelan al hacer scroll (data-reveal, ver motion.css).
+ * Ojo: el orden de las secciones es una decisión de contenido. "En curso" va al final.
+ */
 import { Hero } from '@/components/home/Hero';
 import { Projects } from '@/components/home/Projects';
 import { InProgress } from '@/components/home/InProgress';

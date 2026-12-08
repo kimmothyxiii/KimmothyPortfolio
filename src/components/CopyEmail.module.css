@@ -1,14 +1,26 @@
+/*
+ * CopyEmail · estilos del aviso (toast) y de las dos etiquetas del botón.
+ * Se importa desde CopyEmail.tsx como `styles`. CSS Modules: cada nombre de clase
+ * se vuelve único al compilar, así no choca con otras clases.
+ */
+
+/* Aviso fijo al pie de la pantalla, centrado. Empieza invisible (opacity 0). */
 .toast {
+  /* position fixed: queda fijo respecto a la ventana, no al flujo de la página.
+     left 50% + translate(-50%) centra el aviso aunque no sepamos su ancho. */
   position: fixed; left: 50%; bottom: 24px; z-index: 50;
+  /* Empieza 8 px más abajo; la clase .show lo lleva a 0. Así sube al aparecer. */
   transform: translate(-50%, 8px);
   padding: 12px 18px; border-radius: var(--radius-m); background: var(--text); color: var(--ink);
-  font-size: 15px; font-weight: 500; opacity: 0; pointer-events: none;
+  font-size: 15px; font-weight: 500;
+  /* Invisible y sin clics: el aviso no bloquea lo que hay debajo mientras está oculto. */
+  opacity: 0; pointer-events: none;
   /* salida: más corta y con ease-in */
   transition:
     opacity calc(var(--dur-s) * 0.7) var(--ease-in),
     transform calc(var(--dur-s) * 0.7) var(--ease-in);
 }
-/* entrada: llega rápido y frena largo */
+/* entrada: llega rápido y frena largo. Se aplica junto a .toast cuando el aviso está activo. */
 .show {
   opacity: 1; transform: translate(-50%, 0);
   transition:
@@ -17,6 +29,9 @@
 }
 
 /* etiquetas superpuestas: la que no aplica queda invisible pero conserva su ancho */
+/* inline-grid: el contenedor es una cuadrícula que cabe en su contenido. */
 .labels { display: inline-grid; }
+/* grid-area: 1 / 1 pone a las dos etiquetas en la misma celda (fila 1, columna 1). El ancho lo marca la más ancha. */
 .labels > span { grid-area: 1 / 1; text-align: center; transition: opacity var(--dur-micro) var(--ease-out-soft); }
+/* Atributo aria-hidden="true" (lo pone CopyEmail.tsx): la etiqueta se vuelve invisible sin dejar de ocupar espacio. */
 .labels > span[aria-hidden='true'] { opacity: 0; }

@@ -1,7 +1,17 @@
+/*
+ * Header · estilos de la barra superior. Clases en Header.tsx como `styles`.
+ * Los bloques @media ajustan el diseño por ancho de pantalla: 1023 px, 839 px y 479 px.
+ */
+
+/* position sticky: el header se queda arriba al hacer scroll. z-index 20 lo deja sobre el contenido. */
 .header { position: sticky; top: 0; z-index: 20; background: var(--ink); border-bottom: 1px solid var(--line-soft); }
+/* flex-wrap: si no caben todos los elementos, bajan de línea. El gap es "vertical horizontal" (8 px y 32 px). */
 .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-block: 12px; }
+/* min-height 44 px: tamaño mínimo de área de toque recomendado para celular. */
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; }
+/* @media (hover: hover) pide estilos de hover solo a equipos con mouse. En celular el hover se queda "pegado" tras tocar. */
 @media (hover: hover) { .brand:hover { color: var(--text); } }
+/* flex-grow 1: la navegación ocupa el espacio libre y empuja las acciones a la derecha. */
 .nav { display: flex; gap: 4px 24px; flex-grow: 1; flex-wrap: wrap; }
 .nav a {
   position: relative; display: inline-flex; align-items: center; min-height: 44px;
@@ -9,28 +19,36 @@
   transition: color var(--dur-s) var(--ease-out-soft);
 }
 /* subrayado: crece desde la izquierda al entrar y se retira hacia la derecha al salir */
+/* ::after es un elemento virtual dentro del enlace. Es una línea de 1 px que se estira con scaleX(0 a 1). */
+/* Al salir, transform-origin cambia a la derecha antes de encogerse, así se retira hacia la derecha. */
 .nav a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
   background: currentColor; transform: scaleX(0); transform-origin: right;
   transition: transform var(--dur-s) var(--ease-out);
 }
+/* El subrayado solo aparece con mouse (ver nota de hover arriba). */
 @media (hover: hover) {
   .nav a:hover { color: var(--text); }
   .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 }
 .actions { display: flex; gap: 8px; }
+/* Hasta 1023 px: las acciones se empujan a la derecha (margin-left auto) y se oculta el CV en PDF. */
 @media (max-width: 1023px) {
   .actions { margin-left: auto; }
   .actions .cv { display: none; }
 }
+/* Hasta 839 px: el menú baja a una franja propia (order 3, width 100%) con scroll horizontal.
+   scrollbar-width y ms-overflow-style ocultan la barra de scroll en cada navegador. */
 @media (max-width: 839px) {
   .inner { gap: 4px 12px; padding-block: 8px; }
   .brand { gap: 8px; font-size: 15px; }
   .nav { order: 3; width: 100%; gap: 0 18px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  /* ::-webkit-scrollbar oculta la barra en Chrome y Safari (el pseudoelemento de scrollbar de WebKit). */
   .nav::-webkit-scrollbar { display: none; }
   .actions button { padding-inline: 12px; }
 }
 /* en celular el correo ya está en el botón de arriba: sobra el enlace a Contacto y así caben los demás */
+/* Hasta 479 px: los enlaces se reparten en toda la fila y se oculta el último (Contacto). */
 @media (max-width: 479px) {
   .nav { justify-content: space-between; gap: 0 12px; }
   .nav a:last-child { display: none; }

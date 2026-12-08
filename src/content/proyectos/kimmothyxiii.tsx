@@ -1,8 +1,24 @@
+/**
+ * kimmothyxiii.tsx · caso de estudio: KimmothyXIII (marca personal, en uso)
+ *
+ * Qué hace: contenido completo de la página del caso de la identidad del canal de Brawlhalla KimmothyXIII:
+ * un logo, un color de marca (morado), un ángulo de 13 grados y dos modos de uso (Calma y Furia).
+ * Dónde se usa: src/content/proyectos/index.ts (slug 'kimmothyxiii'). Se muestra en /proyectos/kimmothyxiii/.
+ * Cómo funciona:
+ *   - Exporta por defecto Body, que devuelve CaseShell con los datos del caso.
+ *   - Este caso usa menos pasos que los otros (cuatro): el índice se pasa inline en el JSX.
+ *   - Step: un paso numerado. Claim: afirmación con su etiqueta. Gap: algo pendiente (con label opcional).
+ *   - Facts: ficha de datos. Note: nota final, sin etiqueta.
+ * Ojo: el caso cita métricas (CTR y retención) como pendientes. No poner cifras hasta tenerlas de YouTube Studio.
+ */
+
 import { getProject } from '@/content/projects';
 import { CaseShell, Claim, Facts, Figure, FigureRow, Gap, Note, Step, Sub } from '@/components/case';
 
+// Proyecto de projects.ts. El ! dice a TypeScript que existe (se garantiza con el slug).
 const project = getProject('kimmothyxiii')!;
 
+/** Página del caso. Body es el componente que carga la ruta /proyectos/kimmothyxiii/. */
 export default function Body() {
   return (
     <CaseShell
@@ -26,6 +42,7 @@ export default function Body() {
         { id: 'prueba', label: 'Cómo lo mido' },
       ]}
     >
+      {/* Facts: "Métricas" lleva un Gap dentro: las métricas están pendientes. */}
       <Facts
         items={[
           { label: 'Aprobada', value: '17 de noviembre de 2026' },
@@ -34,6 +51,7 @@ export default function Body() {
         ]}
       />
 
+      {/* las cuatro miniaturas de las guías, en dos filas de dos */}
       <FigureRow>
         <Figure
           src="/img/yt-gu02.webp"
@@ -64,12 +82,14 @@ export default function Body() {
       </FigureRow>
       <Claim kind="dato">Miniaturas de las guías GU02 a GU05. El arte del juego es de Brawlhalla (Blue Mammoth Games).</Claim>
 
+      {/* Paso 01. Ideas que todavía no se midieron. */}
       <Step id="problema" n="01" kicker="Problema" title="Cada pieza del canal se veía distinta">
         <Claim kind="dato">Cada pieza del canal se veía distinta: otra letra, otro color, otra composición.</Claim>
         <Claim kind="idea">En un feed lleno de videos del mismo juego, nada decía que eran míos.</Claim>
         <Claim kind="idea">Si todas las piezas comparten logo, color y ángulo, se reconocen antes de leer el título. No lo he medido.</Claim>
       </Step>
 
+      {/* Paso 02. Decisiones: logo, color y modos. */}
       <Step id="decisiones" n="02" kicker="Qué decidí y por qué" title="XIII, un morado y 13°">
 
         <Sub>Un logo que se lee en pequeño</Sub>
@@ -89,6 +109,7 @@ export default function Body() {
         <Claim kind="dato">Calma, para lo que se lee con tiempo: guías, carruseles y este portafolio. Furia, para los momentos clave de un video. El ángulo de 13° se repite en ambos, en textos e imágenes.</Claim>
       </Step>
 
+      {/* Paso 03. Dónde se aplicó: la aprobación y las piezas. */}
       <Step id="aplicado" n="03" kicker="Dónde lo apliqué" title="Banner, carrusel y miniaturas">
         <Claim kind="dato">La marca se aprobó el 17 de noviembre de 2026 y desde entonces la usan las miniaturas de las guías GU02 a GU05, un carrusel de TikTok y el banner del canal.</Claim>
         <FigureRow>
@@ -109,9 +130,11 @@ export default function Body() {
         </FigureRow>
       </Step>
 
+      {/* Paso 04. Sin datos todavía: el Gap evita escribir cifras. */}
       <Step id="prueba" n="04" kicker="Cómo lo mido" title="Todavía no hay datos">
         <Gap label="Pendiente">Comparar el CTR y la retención de los videos antes y después de la marca. No pongo números hasta tenerlos de YouTube Studio.</Gap>
       </Step>
+      {/* Note: aviso sobre el arte del juego (marca de Blue Mammoth Games / Ubisoft) */}
       <Note>Brawlhalla es marca de Blue Mammoth Games / Ubisoft. Uso el arte del juego como creador de contenido.</Note>
     </CaseShell>
   );

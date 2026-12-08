@@ -1,7 +1,18 @@
+/*
+ * StatusBadge · estilos de la etiqueta de estado. Clases usadas por StatusBadge.tsx a través de `styles`.
+ * Cada estado tiene una forma distinta además del color, para que se distinga sin depender solo del color.
+ */
+
+/* Base de la etiqueta: caja pequeña en mayúsculas con fuente monoespaciada (--font-mono). */
+/* border 1 px transparente: reserva el espacio del borde para que los estados con borde no muevan el texto. */
+/* white-space nowrap: el texto no se parte en dos líneas. */
 .badge {
   display: inline-block; padding: 2px 8px; border-radius: var(--radius-s); border: 1px solid transparent;
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
 }
+/* Estados terminados: relleno sólido. */
 .entregado, .en_uso { background: var(--st-entregado); color: var(--ink); }
+/* En desarrollo: borde punteado. */
 .desarrollo { border: 1px dashed var(--st-desarrollo); color: var(--st-desarrollo); }
+/* Prototipo: solo contorno de color, sin borde punteado. */
 .prototipo { border-color: var(--st-prototipo); color: var(--st-prototipo); }

@@ -1,14 +1,31 @@
+/*
+ * Projects · estilos de la sección de proyectos
+ * Qué hace: encabezado con el conmutador de vista, filtros en chips, cuadrícula de tarjetas (1, 2 o 3 columnas),
+ * vista de lista y la composición especial de la última tarjeta cuando quedan dos columnas.
+ * Dónde se usa: Projects.tsx (CSS Module: styles.nombre).
+ * Cómo funciona:
+ *   - Los hovers van dentro de @media (hover: hover). En celular, un toque deja el hover pegado; con esta
+ *     regla, el hover solo existe donde hay puntero.
+ *   - Las tarjetas usan la variable --i (retraso de la entrada) que pone Projects.tsx.
+ *   - La cuadrícula cambia de columnas con @media (min-width) (de menor a mayor: 700 px y 1100 px).
+ * Ojo: la composición de la última tarjeta usa selectores de hermanos (~, :nth-child, :has). Si cambia
+ * el número de proyectos o el filtro, puede quedar una tarjeta sola a la mitad de la fila.
+ */
+
+/* Sección: fondo de superficie y línea arriba. Título y cuadrícula van dentro de .inner. */
 .section {
   background: var(--surface-2);
   border-top: 1px solid var(--line-soft);
 }
 
+/* Contenedor centrado con el ancho máximo de la página */
 .inner {
   max-width: var(--wrap);
   margin: 0 auto;
   padding: clamp(56px, 8vw, 72px) var(--gutter) clamp(56px, 8vw, 80px);
 }
 
+/* Encabezado: título a la izquierda y conmutador a la derecha. flex-end: alinea abajo. */
 .head {
   display: flex;
   flex-wrap: wrap;
@@ -18,6 +35,7 @@
   margin-bottom: 24px;
 }
 
+/* Título en mayúsculas de fuente de display */
 .title {
   margin: 0;
   font-family: var(--font-display);
@@ -27,6 +45,7 @@
   line-height: 1;
 }
 
+/* Conmutador: caja con borde que agrupa los dos botones. inline-flex: no ocupa todo el ancho. */
 .views {
   display: inline-flex;
   border: 1px solid var(--line);
@@ -34,6 +53,7 @@
   padding: 4px;
 }
 
+/* Botón del conmutador. min-height 44px: área mínima para tocar cómodo. */
 .seg {
   min-height: 44px;
   padding: 0 14px;
@@ -44,17 +64,21 @@
   font-size: 15px;
   transition: background-color var(--dur-s) var(--ease-out-soft), color var(--dur-s) var(--ease-out-soft), transform var(--dur-micro) var(--ease-out-soft);
 }
+/* :active: mientras la persona presiona, el botón se encoge un poco */
 .seg:active { transform: scale(0.96); }
 @media (hover: hover) {
+  /* :not(.segOn): el botón activo no cambia con el hover */
   .seg:hover:not(.segOn) { color: var(--text); }
 }
 
+/* Botón activo: fondo claro y texto oscuro (invierte los colores del resto) */
 .segOn {
   background: var(--text);
   color: var(--ink);
   font-weight: 600;
 }
 
+/* Fila de filtros: etiqueta y chips. margin-bottom separa de la cuadrícula. */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -63,18 +87,21 @@
   margin-bottom: 36px;
 }
 
+/* Texto "Filtrar:" */
 .filterLabel {
   margin-right: 4px;
   font-size: 15px;
   color: var(--text-2);
 }
 
+/* Contenedor de los chips: también se acomodan con flex-wrap */
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
+/* Un chip (filtro). Mismo alto mínimo que los botones (44 px) */
 .chip {
   min-height: 44px;
   padding: 0 16px;
@@ -90,6 +117,7 @@
   .chip:hover:not(.chipOn) { border-color: var(--line-strong); }
 }
 
+/* Chip activo: fondo y borde claros, texto oscuro */
 .chipOn {
   border-color: var(--text);
   background: var(--text);
@@ -97,6 +125,7 @@
   font-weight: 600;
 }
 
+/* Contador "N de 4 proyectos". margin-left auto: se empuja a la derecha cuando hay espacio. */
 .count {
   margin-left: auto;
   font-size: 15px;
@@ -104,6 +133,7 @@
 }
 
 /* tarjetas */
+/* Una columna en celular; dos desde 700 px; tres desde 1100 px. minmax(0, 1fr): las columnas no crecen con el contenido. */
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -113,6 +143,9 @@
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* a 2 columnas, la última tarjeta sola ocupa la fila entera en horizontal */
+/* Entre 700 y 1099 px hay dos columnas. Si la última tarjeta queda sola, esta regla la pone a todo el ancho
+   y la pasa a diseño horizontal (imagen a la izquierda, texto a la derecha). Los dos casos: con destacada
+   (.wide) antes, o sin ella y con un número impar de tarjetas. */
 @media (min-width: 700px) and (max-width: 1099px) {
   .wide ~ .card:last-child:nth-child(even),
   .card:first-child:not(.wide) ~ .card:last-child:nth-child(odd) {
@@ -131,6 +164,7 @@
   }
 }
 
+/* Tarjeta: columna flex (portada arriba, texto abajo). overflow hidden recorta la imagen a las esquinas redondeadas. */
 .card {
   display: flex;
   flex-direction: column;
@@ -144,6 +178,7 @@
 
 /* transición propia: revelado (con stagger) más hover (sin retraso). Hover eleva con `translate`
    para no pelear con la transición de `transform` del revelado. */
+/* translate es una propiedad separada de transform: el hover la usa y la entrada usa transform. No se pisan. */
 .card[data-reveal] {
   transition:
     opacity var(--dur-m) var(--ease-out-soft) calc(var(--i, 0) * 60ms),
@@ -153,10 +188,12 @@
 }
 
 @media (hover: hover) {
+  /* translate: 0 -4px sube la tarjeta 4 px */
   .card:hover {
     translate: 0 -4px;
     border-color: var(--line-strong);
   }
+  /* la imagen crece un 4 % dentro de la tarjeta: el recorte se mantiene porque .media tiene overflow hidden */
   .card:hover .coverImg,
   .card:hover .phoneImg {
     transform: scale(1.04);
@@ -164,19 +201,24 @@
 }
 
 /* enlace que cubre la tarjeta entera: un solo enlace por proyecto */
+/* ::after con inset 0 cubre todo el área posicionada (la tarjeta tiene position relative). Así toda la tarjeta es clicable con un solo enlace. */
 .nameLink { color: inherit; text-decoration: none; }
 .nameLink::after { content: ''; position: absolute; inset: 0; }
 @media (hover: hover) { .nameLink:hover { text-decoration: underline; text-underline-offset: 4px; } }
+/* :focus-visible: el borde de foco se pinta en la tarjeta (abajo), no en el enlace, que cubre toda la tarjeta */
 .nameLink:focus-visible { outline: none; }
+/* :has(:focus-visible): si el enlace dentro tiene foco de teclado, la tarjeta muestra el contorno lila */
 .card:has(:focus-visible),
 .row:has(:focus-visible) { outline: 2px solid var(--lila); outline-offset: 3px; }
 
+/* Tarjeta destacada: fila (imagen y texto lado a lado); ocupa todo el ancho con grid-column. */
 .wide {
   flex-direction: row;
   flex-wrap: wrap;
   grid-column: 1 / -1;
 }
 
+/* Contenedor de la portada: color del proyecto de fondo. overflow hidden: recorta lo que se sale. */
 .media {
   position: relative;
   display: flex;
@@ -186,19 +228,23 @@
   min-width: 0;
 }
 
+/* Portada estándar: proporción 16:10 (ancho / alto) */
 .mediaStd {
   aspect-ratio: 16 / 10;
 }
 
+/* Portada de la tarjeta destacada: crece con flex 3 y pide al menos 520 px */
 .mediaWide {
   flex: 3 1 520px;
   min-height: 420px;
 }
 
+/* Portada de captura de celular: deja aire arriba y a los lados; la captura se apoya en la base */
 .mediaPhone {
   padding: 24px 24px 0;
 }
 
+/* Imagen de portada 16:10 o 16:9: llena el contenedor y recorta con object-fit cover (sin deformar) */
 .coverImg {
   position: absolute;
   inset: 0;
@@ -209,6 +255,7 @@
   transition: transform var(--dur-l) var(--ease-out-soft);
 }
 
+/* Captura de celular: tamaño natural limitado por el contenedor. Se crece desde la base (transform-origin bottom). */
 .phoneImg {
   display: block;
   width: auto;
@@ -220,6 +267,7 @@
   transition: transform var(--dur-l) var(--ease-out-soft);
 }
 
+/* Texto de la tarjeta. flex 1 1 auto: ocupa lo que sobre. */
 .body {
   flex: 1 1 auto;
   min-width: 0;
@@ -229,10 +277,12 @@
   gap: 10px;
 }
 
+/* En la tarjeta destacada la imagen pide más espacio que el texto (flex 3 contra 2) */
 .wide .body {
   flex: 2 1 340px;
 }
 
+/* Fila de fecha y estado. Se parte en varias líneas si no cabe. */
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -242,6 +292,7 @@
   color: var(--text-2);
 }
 
+/* Nombre del proyecto en mayúsculas de display. clamp: crece con la pantalla. */
 .name {
   margin: 0;
   font-family: var(--font-display);
@@ -251,12 +302,14 @@
   line-height: 1;
 }
 
+/* Problema del proyecto. max-width 640 px: línea de lectura corta. */
 .problem {
   margin: 0;
   max-width: 640px;
   font-size: 18px;
 }
 
+/* Datos: "Mi papel" y "Resultado/Objetivo". Dos columnas: 88 px para el término y el resto para la descripción. */
 .facts {
   margin: 6px 0 0;
   display: grid;
@@ -265,14 +318,17 @@
   font-size: 15px;
 }
 
+/* El término (dt) en tono tenue */
 .facts dt {
   color: var(--text-2);
 }
 
+/* La descripción (dd) sin margen por defecto del navegador */
 .facts dd {
   margin: 0;
 }
 
+/* "Ver el proyecto (6 min)". margin-top auto: se empuja al fondo de la tarjeta. min-height 44px: área de toque. */
 .link {
   margin-top: auto;
   padding-top: 8px;
@@ -285,6 +341,7 @@
 }
 
 /* lista */
+/* Vista de lista: una fila por proyecto con línea entre cada una */
 .list {
   margin: 0;
   padding: 0;
@@ -292,6 +349,7 @@
   border-top: 1px solid var(--line);
 }
 
+/* Una fila: flex-wrap para que el texto baje en celular. position relative: el enlace y el foco se pintan en la fila. */
 .row {
   position: relative;
   display: flex;
@@ -302,6 +360,7 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* Punto de color del proyecto. flex none: no se encoge. */
 .dot {
   flex: none;
   width: 12px;
@@ -309,6 +368,7 @@
   border-radius: 3px;
 }
 
+/* Nombre en la fila. flex 0 1 170px: pide 170 px y puede encogerse. */
 .listName {
   flex: 0 1 170px;
   min-width: 0;
@@ -317,12 +377,14 @@
   line-height: 1.3;
 }
 
+/* Problema en la fila: pide 360 px y ocupa el espacio que sobre */
 .listProblem {
   flex: 1 1 360px;
   min-width: 0;
   color: var(--text-2);
 }
 
+/* "Ver (6 min)" en la fila */
 .listLink {
   display: inline-flex;
   align-items: center;

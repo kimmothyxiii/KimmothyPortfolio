@@ -1,11 +1,34 @@
+/**
+ * case/parts · piezas de contenido para las páginas de proyecto.
+ *
+ * Qué hace: componentes sin estado que dan forma al contenido: pasos, afirmaciones con etiqueta,
+ * huecos pendientes, figuras, cifras y datos. Todos son funciones que reciben props y devuelven JSX.
+ * Dónde se usa: src/content/proyectos/*.tsx, a través de src/components/case/index.tsx.
+ * Cómo funciona:
+ * - Las imágenes usan asset() para anteponer el basePath de GitHub Pages (ver src/lib/asset).
+ * - Los elementos con data-reveal se revelan al entrar en pantalla (ver RevealRoot.tsx).
+ * - La lente de CaseShell atenúa las piezas por su data-evidence.
+ *
+ * Ojo: el estilo de cada pieza está en parts.module.css; el color de fondo del texto es el de la "página clara".
+ */
+
 import type { ReactNode } from 'react';
 import type { Evidence } from '@/content/types';
 import { Tag } from '@/components/Tag';
 import styles from './parts.module.css';
 import { asset } from '@/lib/asset';
 
-/** Un paso numerado del proceso. id debe coincidir con steps[].id. */
+/**
+ * Un paso numerado del proceso. id debe coincidir con steps[].id.
+ * @param props.id - Id de la sección. El índice de CaseShell enlaza a él con #id.
+ * @param props.n - Número del paso, por ejemplo "01".
+ * @param props.kicker - Texto corto encima del título.
+ * @param props.title - Título del paso.
+ * @param props.children - Contenido del paso.
+ */
 export function Step(props: { id: string; n: string; kicker: string; title: string; children: ReactNode }) {
+  // aria-labelledby toma el nombre de la sección del título (id h-<id>), para lectores de pantalla.
+  // data-reveal: la sección aparece al entrar en pantalla (RevealRoot).
   return (
     <section id={props.id} aria-labelledby={`h-${props.id}`} className={styles.step} data-reveal>
       <p className={styles.kicker}>{props.n} · {props.kicker}</p>
@@ -47,9 +70,13 @@ export function Figure(props: {
   eager?: boolean;
   phone?: boolean;
 }) {
+  // Con phone se suma la clase .phone (imagen centrada y con alto máximo).
   const figureClass = props.phone ? `${styles.figure} ${styles.phone}` : styles.figure;
   return (
     <figure className={figureClass} data-reveal>
+      {/* width y height reservan el espacio antes de cargar la imagen, así la página no salta al cargarla. */}
+      {/* loading="lazy" difiere la carga hasta cerca de la pantalla. "eager" la carga ya (solo la portada). */}
+      {/* fetchPriority="high" pide al navegador que descargue esa imagen primero. */}
       <img
         src={asset(props.src)}
         alt={props.alt}
@@ -90,6 +117,7 @@ export function Numbers(props: { label: string; items: { value: string; text: st
         <li key={i.value + i.text} className={i.tone === 'bad' ? styles.numberBad : undefined}>
           <b className={i.tone === 'bad' ? styles.bad : undefined}>
             {i.value}
+            {/* sr-only: texto visible solo para lectores de pantalla (oculto a la vista, ver globals.css). */}
             {i.tone === 'bad' ? <span className="sr-only"> (mal medido)</span> : null}
           </b>
           <span>{i.text}</span>

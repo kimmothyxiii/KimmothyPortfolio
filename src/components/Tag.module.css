@@ -1,8 +1,17 @@
+/*
+ * Tag · estilos de la etiqueta de origen (Dato, Idea, En curso). Usados por Tag.tsx como `styles`.
+ */
+
+/* Base: caja pequeña en mayúsculas con fuente monoespaciada. vertical-align 2 px la alinea con el texto de al lado. */
+/* margin-right 10 px separa la etiqueta del texto que la sigue. */
 .tag {
   display: inline-block; margin-right: 10px; padding: 1px 7px; border-radius: var(--radius-s);
   font-family: var(--font-mono); font-size: 12px; line-height: 1.6; letter-spacing: 0.04em;
   text-transform: uppercase; vertical-align: 2px; white-space: nowrap; border: 1px solid transparent;
 }
+/* Dato: relleno sólido. Es lo que tiene respaldo medido. */
 .dato { background: var(--violet-text); color: var(--on-violet); }
+/* Idea: solo contorno. currentColor toma el color del texto, así el borde tiene el mismo color. */
 .idea { border-color: currentColor; }
+/* En curso: borde punteado, para lo que todavía no está terminado. */
 .curso { border: 1px dashed var(--st-curso-claro); color: var(--st-curso-claro); }
