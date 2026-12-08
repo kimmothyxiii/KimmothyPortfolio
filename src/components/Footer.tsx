@@ -37,7 +37,7 @@ export function Footer() {
           </Magnetic>
           <Magnetic>
             {/* lang="en" avisa a los lectores de pantalla que el texto del enlace está en inglés. */}
-            <a className="btn" href={CV.en} download lang="en">Résumé in English</a>
+            <a className="btn" href={CV.en} download lang="en">CV in English</a>
           </Magnetic>
         </div>
       </div>

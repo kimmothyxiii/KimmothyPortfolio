@@ -58,7 +58,14 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     // Next une esta ruta a metadataBase, que ya incluye el prefijo de GitHub Pages: va sin asset()
-    images: ['/img/desvan-portada.webp'],
+    images: [{ url: '/img/og-portada.jpg', width: 1200, height: 630, alt: 'Inicio del portafolio: «Diseño interfaces, sistemas y marcas» junto al logo XIII en 3D' }],
+  },
+  // X (Twitter) usa su propia etiqueta; summary_large_image muestra la imagen grande
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/img/og-portada.jpg'],
   },
 };
 

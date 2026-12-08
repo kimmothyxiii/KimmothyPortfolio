@@ -48,6 +48,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: p.problem,
       images: [p.cover.src],
     },
+    // X (Twitter): misma imagen que Open Graph; si no, heredaría la del inicio desde layout.tsx
+    twitter: { card: 'summary_large_image', title, description: p.problem, images: [p.cover.src] },
   };
 }
 
